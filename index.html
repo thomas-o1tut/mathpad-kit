@@ -8,8 +8,8 @@
   <title>ProjectO1</title>
   <meta name="description" content="ProjectO1 launcher">
   <meta name="theme-color" content="#060607">
-  <meta name="site-build" content="e345da6bfb55">
-  <meta name="site-shape" content="2a391e076b8b">
+  <meta name="site-build" content="7b9f538f54b0">
+  <meta name="site-shape" content="23fd80c0aac1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="move.js?v=af791900cf"></script>
   <script src="spread.js?v=d7c7abcf23"></script>
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="resize.css?v=d7b1641d2d">
   <link rel="stylesheet" href="custom.css?v=9b13d9818b">
   <link rel="stylesheet" href="here.css?v=b1a287a29f">
-  <link rel="stylesheet" href="pages.css?v=82ca957d1a">
+  <link rel="stylesheet" href="pages.css?v=18bf4d99d0">
   <link rel="stylesheet" href="miami.css?v=45e0932160">
   <link rel="stylesheet" href="exalt-themes.css?v=e3d7797862">
   <link rel="stylesheet" href="mobile.css?v=565be4512c">
@@ -498,10 +498,14 @@
         <section class="tabgroup" data-group="more">
           <button class="tabgroup__head" type="button" aria-expanded="true" aria-controls="tabs-more">
             <span class="tabgroup__name">More</span>
-            <span class="tabgroup__count" aria-hidden="true">6</span>
+            <span class="tabgroup__count" aria-hidden="true">7</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
           </button>
           <ul class="tabs" id="tabs-more">
+                  <li><button class="tab" type="button" data-page="local-launcher" aria-label="Local Launcher">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3.5 13v3.5h13V13"/></svg>
+                <span class="tab__label">Local Launcher</span>
+              </button></li>
                   <li><button class="tab" type="button" data-page="partners" aria-label="Partnered Sites">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.500 11.500a3 3 0 0 0 4.200 0l2.800-2.800a3 3 0 0 0-4.200-4.200L10 5.800M11.500 8.500a3 3 0 0 0-4.200 0l-2.800 2.800a3 3 0 0 0 4.200 4.200L10 14.200"/></svg>
                 <span class="tab__label">Partnered Sites</span>
@@ -931,6 +935,16 @@
         </div>
       </section>
 
+      <section class="page" id="page-local-launcher" aria-label="Local Launcher" hidden>
+        <div class="local-launcher">
+          <div>
+            <h2 class="local-launcher__title">Local Launcher</h2>
+            <p class="local-launcher__lead">Open the downloaded HTML file in Chrome and choose a server. Granola loads over the internet.</p>
+            <button type="button" class="sugg__btn sugg__btn--main" id="local-launcher-download">Download HTML</button>
+            <p id="local-launcher-status" class="local-launcher__status" role="status"></p>
+          </div>
+        </div>
+      </section>
       <section class="page" id="page-donations" aria-label="Donations" hidden>
         <div class="donate">
           <h2 class="donate__title">Donations</h2>
@@ -1222,7 +1236,7 @@
   <script src="o2.js?v=a37846965b"></script>
   <script src="intro.js?v=9e74c9a25f" onerror="document.documentElement.classList.remove('intro')"></script>
   <script src="bots.js?v=14a83e7511"></script>
-  <script src="dashboard.js?v=5c9d793787"></script>
+  <script src="dashboard.js?v=2db952fd29"></script>
   <script src="saves.js?v=d775d64110"></script>
   <script src="games.js?v=c267ae4a38"></script>
   <script src="ports.js?v=fe307c2361"></script>

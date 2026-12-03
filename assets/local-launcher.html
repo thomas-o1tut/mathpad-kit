@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ProjectO1 Local Launcher</title>
+  <style>
+    :root { --void: #060607; --bone: #f1f0ec; --smoke: #a5a5ad; --line: rgb(241 240 236 / .14); color-scheme: dark; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--void); color: var(--bone); font: 1rem system-ui, sans-serif; }
+    main { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
+    .pick { width: min(100% - 32px, 340px); display: grid; gap: 10px; }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+    button, .controls a { color: var(--bone); font: inherit; cursor: pointer; }
+    .pick button {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      min-height: 50px; padding: 12px 20px; border: 1px solid var(--line);
+      border-radius: 10px; background: rgb(241 240 236 / .03);
+    }
+    .pick button span, .note { color: var(--smoke); }
+    .pick button:hover, .pick button:focus-visible { background: rgb(241 240 236 / .08); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .note, #status { margin: 4px 0 0; font-size: .875rem; line-height: 1.4; }
+    #status:empty { display: none; }
+    .viewer { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
+    .controls {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 4px 12px; padding: 4px 12px; border-bottom: 1px solid var(--line);
+    }
+    .controls button { border: 0; background: transparent; }
+    .controls button, .controls a { padding: 8px 4px; font-size: .875rem; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <main id="launcher">
+    <div class="pick">
+      <h1>Local Launcher</h1>
+      <button type="button" id="s1" autofocus>Server 1 <span aria-hidden="true">&rarr;</span></button>
+      <button type="button" id="s2">Server 2 <span aria-hidden="true">&rarr;</span></button>
+      <p class="note">Granola needs an internet connection.</p>
+      <p id="status" role="status"></p>
+    </div>
+  </main>
+  <section class="viewer" id="viewer" aria-label="Granola" hidden>
+    <nav class="controls" aria-label="Launcher controls">
+      <button type="button" id="back">Choose server</button>
+      <a id="new-tab" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+    </nav>
+    <iframe id="granola-frame" title="ProjectO1 on Granola" allowfullscreen></iframe>
+  </section>
+  <script>
+    (function () {
+      // Open the existing Granola loader from an approved HTTPS origin when launched from a file.
+      var servers = ['https://granola-deluxe.devloafin.workers.dev/', 'https://thomasdesigns.us/cdn/'];
+      var hostedLauncher = 'https://thomastut.devloafin.workers.dev/assets/local-launcher.html';
+      var buttons = [document.getElementById('s1'), document.getElementById('s2')];
+      var launcher = document.getElementById('launcher');
+      var status = document.getElementById('status');
+      var viewer = document.getElementById('viewer');
+      var frame = document.getElementById('granola-frame');
+      var back = document.getElementById('back');
+      var newTab = document.getElementById('new-tab');
+      var selected = 0;
+
+      function openFromFile(index) {
+        if (navigator.onLine === false) {
+          status.textContent = 'Connect to the internet, then choose a server.';
+          return;
+        }
+        selected = index;
+        var url = hostedLauncher + '?server=' + (index + 1) + '#thomasai';
+        frame.src = url;
+        newTab.href = url;
+        launcher.hidden = true;
+        viewer.hidden = false;
+        back.focus();
+        status.textContent = '';
+      }
+
+      function openHosted(index) {
+        // Use the site's normal direct-entry hash so the packed launcher can open without its intro.
+        var entry = new URL(location.href);
+        entry.searchParams.set('server', String(index + 1));
+        entry.hash = 'thomasai';
+        history.replaceState(null, '', entry);
+        var order = [index, 1 - index];
+        buttons.forEach(function (button) { button.disabled = true; });
+        function load(at) {
+          if (at >= order.length) {
+            status.textContent = 'Couldn’t connect to Granola. Try again.';
+            buttons.forEach(function (button) { button.disabled = false; });
+            buttons[index].focus();
+            return;
+          }
+          var server = order[at];
+          var script = document.createElement('script');
+          var finished = false;
+          status.textContent = 'Connecting to Server ' + (server + 1) + '…';
+          function next() {
+            if (finished) return;
+            finished = true;
+            clearTimeout(timeout);
+            script.remove();
+            load(at + 1);
+          }
+          window.GRANOLA_ALIVE = false;
+          window.GRANOLA_NEXT = next;
+          var timeout = setTimeout(function () {
+            if (!window.GRANOLA_ALIVE) next();
+          }, 10000);
+          script.onerror = next;
+          script.src = servers[server] + 'ghost.js';
+          document.body.appendChild(script);
+        }
+        load(0);
+      }
+
+      var fromFile = location.protocol === 'file:';
+      buttons.forEach(function (button, index) {
+        button.addEventListener('click', function () { (fromFile ? openFromFile : openHosted)(index); });
+      });
+      back.addEventListener('click', function () {
+        viewer.hidden = true;
+        frame.removeAttribute('src');
+        launcher.hidden = false;
+        buttons[selected].focus();
+      });
+      if (!fromFile) {
+        var choice = new URLSearchParams(location.search).get('server');
+        if (!choice && /^#server-[12]$/.test(location.hash)) choice = location.hash.slice(-1);
+        if (choice === '1' || choice === '2') openHosted(Number(choice) - 1);
+      }
+    })();
+  </script>
+</body>
+</html>
