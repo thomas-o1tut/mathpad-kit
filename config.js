@@ -1,0 +1,1 @@
+window.PO1_CONFIG={api:"https://mathlab.thomasdesigns.us/x",web:"https://projecto1-web.devloafin.workers.dev",fallback:"https://projecto1-ai.devloafin.workers.dev",build:"release",work:"https://mathlab.thomasdesigns.us/x",spare:"https://projecto1-edge.devloafin.workers.dev",emergency:"https://projecto1-emergency.devloafin.workers.dev"};

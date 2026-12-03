@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+<title>How to set up Chromebook Services</title>
+<meta name="description" content="Step by step, with pictures: connect your Windows PC to a Chromebook in about two minutes.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="cbs.css">
+<link rel="stylesheet" href="guide.css">
+<script>
+  try { var a = localStorage.getItem('po1-accent'); if (a) document.documentElement.dataset.accent = a; } catch (e) {}
+</script>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="gbar">
+  <div class="gbar__left">
+    <a class="gback" href="index.html">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Chromebook Services
+    </a>
+    <span class="gbar__crumb">
+      <img src="logo.svg" alt="" width="16" height="16">
+      <span class="gbar__name">Chromebook Services</span>
+      <i>/</i><b>How to set it up</b>
+    </span>
+  </div>
+  <div class="gbar__right">
+    <a class="gbar__get" href="ChromebookServices.zip" download>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10"/></svg><span>Get the PC app</span>
+    </a>
+  </div>
+</header>
+
+<main class="guide">
+  <header class="head">
+    <h1>How to set it up</h1>
+    <p>About two minutes, once. You need your Windows PC and the device you want to play on, like a Chromebook. After this, your device remembers your PC.</p>
+  </header>
+
+  <nav class="guide__parts" aria-label="Parts of the guide">
+    <a href="#on-pc"><span>1&ndash;4</span>On your PC</a>
+    <a href="#on-device"><span>5&ndash;6</span>On your Chromebook</a>
+    <a href="#next-time"><span>&rarr;</span>Next time</a>
+    <a href="#problems"><span>?</span>If something goes wrong</a>
+  </nav>
+
+  <h2 class="guide__part" id="on-pc">On your Windows PC</h2>
+
+  <!-- 1 -->
+  <section class="step" aria-labelledby="s1">
+    <div class="step__text">
+      <span class="step__n" aria-hidden="true">1</span>
+      <h3 id="s1">Download the PC app</h3>
+      <p>On your <strong>Windows PC</strong>, open this page and press <strong>Get the PC app</strong>. A small file called <em>ChromebookServices.zip</em> downloads.</p>
+      <a class="primary step__btn" href="ChromebookServices.zip" download>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10"/></svg>Get the PC app
+      </a>
+      <p class="tip">It's free and open source. It only runs while you have it open.</p>
+    </div>
+    <figure class="shot" aria-hidden="true">
+      <div class="win">
+        <div class="win__bar"><i></i><i></i><i></i><span>Downloads</span></div>
+        <div class="dl">
+          <div class="dl__file is-hit">
+            <span class="ico ico--zip"></span>
+            <span class="dl__name">ChromebookServices.zip<small>Done</small></span>
+            <span class="dl__open">Show in folder</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" aria-labelledby="s2">
+    <div class="step__text">
+      <span class="step__n" aria-hidden="true">2</span>
+      <h3 id="s2">Unzip it</h3>
+      <p>Find the file in your <strong>Downloads</strong> folder. <strong>Right-click</strong> it, press <strong>Extract All</strong>, then <strong>Extract</strong>. A normal folder opens.</p>
+      <p class="tip tip--warn"><b>Don't skip this.</b> Opening it straight from inside the zip won't work. If the app says <em>"needs to be unzipped first"</em>, come back to this step.</p>
+    </div>
+    <figure class="shot" aria-hidden="true">
+      <div class="win">
+        <div class="win__bar"><i></i><i></i><i></i><span>Downloads</span></div>
+        <div class="files">
+          <div class="file is-sel"><span class="ico ico--zip"></span>ChromebookServices.zip</div>
+          <div class="file is-dim"><span class="ico ico--doc"></span>homework.pdf</div>
+        </div>
+        <div class="menu">
+          <span>Open</span>
+          <span class="is-hit">Extract All&hellip;</span>
+          <span>Share</span>
+          <span>Copy</span>
+          <span>Delete</span>
+        </div>
+        <span class="pointer pointer--menu"></span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" aria-labelledby="s3">
+    <div class="step__text">
+      <span class="step__n" aria-hidden="true">3</span>
+      <h3 id="s3">Open "Start Chromebook Services"</h3>
+      <p>In the new folder, <strong>double-click Start Chromebook Services</strong>. A black window opens.</p>
+      <p class="tip">The first time, Windows may show a blue box saying <em>"Windows protected your PC"</em>. That's because the app isn't from the Microsoft Store. Press <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    </div>
+    <figure class="shot shot--two" aria-hidden="true">
+      <div class="win">
+        <div class="win__bar"><i></i><i></i><i></i><span>ChromebookServices</span></div>
+        <div class="files">
+          <div class="file is-dim"><span class="ico ico--dir"></span>app</div>
+          <div class="file is-sel is-hit"><span class="ico ico--run"></span>Start Chromebook Services</div>
+          <div class="file is-dim"><span class="ico ico--run"></span>Stop Chromebook Services</div>
+          <div class="file is-dim"><span class="ico ico--doc"></span>README</div>
+        </div>
+        <span class="pointer pointer--file"></span>
+      </div>
+      <div class="smart">
+        <b>Windows protected your PC</b>
+        <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p>
+        <span class="smart__more is-hit">More info</span>
+        <div class="smart__btns"><span class="is-hit">Run anyway</span><span>Don't run</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" aria-labelledby="s4">
+    <div class="step__text">
+      <span class="step__n" aria-hidden="true">4</span>
+      <h3 id="s4">Find your code</h3>
+      <p>After a few seconds the black window shows <strong>Your code</strong>: 12 letters and numbers, like <code>ABCD-EFGH-JKMN</code>.</p>
+      <p class="tip">The code works once and lasts 10 minutes. Press <kbd>N</kbd> in that window for a new one. Keep the window open while you play (you can minimise it).</p>
+    </div>
+    <figure class="shot" aria-hidden="true">
+      <div class="term">
+        <div class="term__bar"><span>Chromebook Services</span><i>&ndash;</i><i>&#9633;</i><i>&times;</i></div>
+        <pre class="term__body">
+<b class="t-w">  CHROMEBOOK SERVICES</b>
+<span class="t-d">  ------------------------------------------</span>
+
+<span class="t-g">  Status:  </span><span class="t-ok">Ready. Waiting for a device.</span>
+
+<span class="t-g">  Your code:  </span><b class="t-code is-hit">ABCD-EFGH-JKMN</b>
+
+<span class="t-g">  On your Chromebook or any other device, open</span>
+<span class="t-g">  </span><span class="t-w">the Chromebook Services page</span><span class="t-g"> and type the code.</span>
+<span class="t-d">  This code works once. A new one comes in 9:41.</span>
+
+<span class="t-d">  ------------------------------------------</span>
+<span class="t-w">  N</span><span class="t-d"> new code    </span><span class="t-w">L</span><span class="t-d"> log    </span><span class="t-w">Q</span><span class="t-d"> stop</span></pre>
+      </div>
+    </figure>
+  </section>
+
+  <h2 class="guide__part" id="on-device">On your Chromebook (or any device)</h2>
+
+  <!-- 5 -->
+  <section class="step" aria-labelledby="s5">
+    <div class="step__text">
+      <span class="step__n" aria-hidden="true">5</span>
+      <h3 id="s5">Type the code</h3>
+      <p>Open <a href="index.html">Chromebook Services</a> on your Chromebook. Type the code into the <strong>Connect a PC</strong> box and press <strong>Connect</strong>. Capital letters and the dashes don't matter.</p>
+    </div>
+    <figure class="shot" aria-hidden="true">
+      <div class="mock-card">
+        <b>Connect a PC</b>
+        <div class="mock-pair">
+          <span class="mock-input">ABCD-EFGH-JKMN<i></i></span>
+          <span class="mock-go is-hit">Connect &rarr;</span>
+        </div>
+        <small>Connected. Opening your PC&hellip;</small>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" aria-labelledby="s6">
+    <div class="step__text">
+      <span class="step__n" aria-hidden="true">6</span>
+      <h3 id="s6">Play</h3>
+      <p>Your PC's page opens. Press <strong>Desktop</strong> to use the whole PC, <strong>Big Picture</strong> for Steam with a controller, or pick a game from your Steam library.</p>
+      <ul class="keys">
+        <li><span>Click the picture</span> to control the mouse.</li>
+        <li><span>Hold <kbd>Esc</kbd></span> to leave full screen and open the menu (quality, volume, mouse speed, Back to library).</li>
+        <li><span>Slow or choppy?</span> Lower <em>Quality</em> in that menu.</li>
+      </ul>
+    </div>
+    <figure class="shot" aria-hidden="true">
+      <div class="mock-lib">
+        <div class="mock-lib__head">
+          <div><b>Gaming PC</b><small><i></i>online</small></div>
+          <div class="mock-lib__acts"><span class="mock-go is-hit">Desktop</span><span>Big Picture</span></div>
+        </div>
+        <small class="mock-lib__label">Steam games</small>
+        <div class="mock-lib__grid"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </figure>
+  </section>
+
+  <h2 class="guide__part" id="next-time">Next time</h2>
+  <div class="next">
+    <div class="next__item">
+      <span class="step__n" aria-hidden="true">1</span>
+      <p>On your PC, open <strong>Start Chromebook Services</strong> again (it's in the folder you unzipped).</p>
+    </div>
+    <div class="next__item">
+      <span class="step__n" aria-hidden="true">2</span>
+      <p>On your Chromebook, open Chromebook Services and press <strong>Open</strong> next to your PC under <strong>Your PCs</strong>. No code needed.</p>
+    </div>
+    <div class="next__item">
+      <span class="step__n" aria-hidden="true">3</span>
+      <p>Done playing? Press <kbd>Q</kbd> in the black window on your PC, or open <strong>Stop Chromebook Services</strong>.</p>
+    </div>
+  </div>
+
+  <h2 class="guide__part" id="problems">If something goes wrong</h2>
+  <section class="card card--help" aria-label="Fixes">
+    <details class="help">
+      <summary>The black window says "needs to be unzipped first"</summary>
+      <p>You opened it from inside the zip. Close it, go back to step 2, use <strong>Extract All</strong>, and open <em>Start Chromebook Services</em> from the new folder.</p>
+    </details>
+    <details class="help">
+      <summary>"That code didn't work" or it expired</summary>
+      <p>Each code works once and lasts 10 minutes. Press <kbd>N</kbd> in the black window on your PC for a fresh one and type the new code.</p>
+    </details>
+    <details class="help">
+      <summary>It says Chromebook Services is already running</summary>
+      <p>It's already open somewhere, maybe minimised. Look for the black window on the taskbar. If you can't find it, open <em>Stop Chromebook Services</em>, then start it again.</p>
+    </details>
+    <details class="help">
+      <summary>My PC shows as offline</summary>
+      <p>The PC app has to be open and the PC awake and online. Open <em>Start Chromebook Services</em> on the PC, wait until it says <em>Ready</em>, then press <strong>Open</strong> again.</p>
+    </details>
+    <details class="help">
+      <summary>It's laggy, or it won't connect on school Wi-Fi</summary>
+      <p>Hold <kbd>Esc</kbd> while playing and lower the <em>Quality</em>. If a network blocks direct connections, it goes through our relay automatically, which can be a bit slower. A wired PC helps a lot.</p>
+    </details>
+    <details class="help">
+      <summary>I want to remove a device</summary>
+      <p>In the black window on your PC, press <kbd>R</kbd>, type the device's number and press Enter. It needs a new code to connect again.</p>
+    </details>
+    <details class="help">
+      <summary>What does my PC need?</summary>
+      <p>Windows 10 or 11 with Google Chrome or Microsoft Edge installed. Steam is optional; it fills your game library.</p>
+    </details>
+  </section>
+
+  <p class="guide__end"><a class="primary" href="index.html">I'm ready, connect my PC
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a></p>
+</main>
+
+<script src="field.js"></script>
+</body>
+</html>

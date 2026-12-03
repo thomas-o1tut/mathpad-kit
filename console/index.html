@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060607">
+<title>Console Services</title>
+<meta name="description" content="Play your own PS5 or PS4 in the browser, with a keyboard, mouse or controller.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="console.css">
+<script>
+  try {
+    if (sessionStorage.getItem('po1-arrive') === 'console') {
+      sessionStorage.removeItem('po1-arrive');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arriving');
+    }
+  } catch (e) {}
+</script>
+</head>
+<!-- data-signal: the Worker that introduces this page to a relay (ConsoleServices/worker). -->
+<body data-signal="https://console-signal-beta.devloafin.workers.dev">
+
+<header class="bar">
+  <a class="back" href="../">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>ProjectO2
+  </a>
+  <span class="crumb"><img src="logo.svg" alt="" width="16" height="16"> Console Services</span>
+  <a class="get" href="ConsoleServices.zip" download>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10"/></svg><span>Get the PC app</span>
+  </a>
+</header>
+
+<main id="home" class="home">
+  <header class="head">
+    <h1>Console Services</h1>
+    <p>Play your own PS5 or PS4 right here. Use WASD and your mouse, or connect a controller.</p>
+  </header>
+
+  <p id="note" class="notice" role="status" hidden></p>
+
+  <section class="step">
+    <div class="step__head"><span class="step__n">1</span><h2>Set up a Windows PC (once)</h2></div>
+    <ol class="how">
+      <li><a href="ConsoleServices.zip" download>Download the PC app</a> on any Windows PC and unzip it.</li>
+      <li>Open <b>Start Console Services</b>. A page opens on the PC.</li>
+      <li>Sign in with PlayStation on that page. It shows you a code.</li>
+    </ol>
+    <p class="hint" style="margin-top:12px">The PC stays on while you play. Your PlayStation sign-in stays on it, never on this device.</p>
+  </section>
+
+  <section class="step">
+    <div class="step__head"><span class="step__n">2</span><h2>Type the code from your PC</h2></div>
+    <div class="paste">
+      <input id="own-code" class="codebox" type="text" maxlength="9" autocomplete="off" spellcheck="false" placeholder="ABCD 1234" aria-label="Code from your PC">
+      <select id="own-res" aria-label="Quality">
+        <option value="720">720p</option>
+        <option value="1080">1080p (PS5)</option>
+        <option value="540">540p (weak Wi-Fi)</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="go">
+    <button type="button" class="plate plate--solid plate--big" id="play" disabled>Connect</button>
+    <button type="button" class="plate" id="keys-open">Controls</button>
+  </div>
+
+  <footer class="foot">
+    Made with <a href="https://github.com/streetpea/chiaki-ng" target="_blank" rel="noopener">chiaki-ng</a> (AGPL-3.0). Our changes and the PC app's code are in the PC app download.
+    Not made by or with Sony. PlayStation, PS5 and PS4 belong to Sony Interactive Entertainment.
+  </footer>
+</main>
+
+<!-- Playing -->
+<section id="stage" class="stage" hidden>
+  <canvas id="screen" aria-label="Your console's screen"></canvas>
+  <div class="hud" id="hud">
+    <span class="hud__name" id="hud-name">PlayStation</span>
+    <span class="hud__stat" id="hud-time" hidden></span>
+    <span class="hud__stat" id="hud-ping">—</span>
+    <span class="hud__stat" id="hud-pad">Keyboard + mouse</span>
+    <span class="hud__gap"></span>
+    <button type="button" class="hud__btn" id="hud-ps" title="PS button (H)">PS</button>
+    <button type="button" class="hud__btn" id="hud-keys">Controls</button>
+    <button type="button" class="hud__btn" id="hud-full">Full screen</button>
+    <button type="button" class="hud__btn hud__btn--end" id="hud-leave">Leave</button>
+  </div>
+  <div class="cover" id="cover">
+    <div class="cover__box">
+      <div class="spin" id="cover-spin" aria-hidden="true"></div>
+      <p class="cover__title" id="cover-title">Connecting…</p>
+      <p class="cover__text" id="cover-text"></p>
+      <div class="cover__form" id="cover-form" hidden></div>
+      <button type="button" class="plate" id="cover-leave">Cancel</button>
+    </div>
+  </div>
+  <p class="lockhint" id="lockhint" hidden>Click the picture to aim with your mouse. <kbd>Esc</kbd> lets go.</p>
+</section>
+
+<!-- Controls editor -->
+<dialog id="keys" class="keys">
+  <form method="dialog" class="keys__in">
+    <header class="keys__head">
+      <h2>Controls</h2>
+      <button type="submit" class="link">Done</button>
+    </header>
+    <p class="hint">Click a control, then press a key or mouse button. A plugged-in or Bluetooth controller works on its own: just press a button on it.</p>
+    <div class="keys__list" id="keys-list"></div>
+    <div class="keys__opts">
+      <label>Mouse speed <input type="range" id="sens" min="1" max="40" step="1"></label>
+      <label class="check"><input type="checkbox" id="invert"> Invert mouse up/down</label>
+      <label class="check"><input type="checkbox" id="mouse-off"> Mouse doesn't move the right stick</label>
+    </div>
+    <footer class="keys__foot"><button type="button" class="link" id="keys-reset">Back to the defaults</button></footer>
+  </form>
+</dialog>
+
+<script src="console.js"></script>
+</body>
+</html>

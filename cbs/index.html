@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+<title>Chromebook Services</title>
+<meta name="description" content="Play games and use your Windows PC from a Chromebook or any browser.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="cbs.css">
+<script>
+  // Same accent colour as the rest of ThomasAI, if one was picked there.
+  try { var a = localStorage.getItem('po1-accent'); if (a) document.documentElement.dataset.accent = a; } catch (e) {}
+  // Came from the ProjectO1 launcher: fade in.
+  try {
+    if (sessionStorage.getItem('po1-arrive') === 'cbs') {
+      sessionStorage.removeItem('po1-arrive');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arriving');
+    }
+  } catch (e) {}
+</script>
+</head>
+<!-- data-signal: the relay worker this page connects through. A self-hosted copy changes it. -->
+<body data-signal="wss://cbs-signal-beta.devloafin.workers.dev">
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="gbar">
+  <div class="gbar__left">
+    <a class="gback" id="to-site" href="../">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>ProjectO1
+    </a>
+    <button type="button" class="gback" id="back">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>All PCs
+    </button>
+    <span class="gbar__crumb">
+      <img src="logo.svg" alt="" width="16" height="16">
+      <span class="gbar__name">Chromebook Services</span>
+      <i>/</i><b class="on-home">Your PCs</b><b class="on-library">Library</b>
+    </span>
+  </div>
+  <div class="gbar__right">
+    <a class="gbar__get" href="ChromebookServices.zip" download>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10"/></svg><span>Get the PC app</span>
+    </a>
+  </div>
+</header>
+
+<main id="home" class="view home" hidden>
+  <header class="head">
+    <h1>Chromebook Services</h1>
+    <p>Play your PC's games and use its apps from this device. Your PC does the work; this screen just shows it.</p>
+  </header>
+
+  <p id="home-note" class="notice" role="status" hidden></p>
+
+  <div class="home__grid">
+    <section class="card card--connect" aria-labelledby="add-title">
+      <h2 id="add-title">Connect a PC</h2>
+      <ol class="steps">
+        <li>
+          <span class="steps__n" aria-hidden="true">1</span>
+          <p><strong>On your Windows PC,</strong> <a id="download" href="ChromebookServices.zip" download>download the PC app</a>, unzip it (right-click, <em>Extract All</em>), and open <em>Start Chromebook Services</em>.</p>
+        </li>
+        <li>
+          <span class="steps__n" aria-hidden="true">2</span>
+          <p><strong>Type the code it shows</strong> here. It works once, for ten minutes.</p>
+        </li>
+      </ol>
+      <form id="pair-form" class="pair" autocomplete="off">
+        <input id="pair-code" type="text" inputmode="text" maxlength="14" spellcheck="false" autocapitalize="characters"
+          placeholder="ABCD-EFGH-JKMN" aria-label="The code from your PC" required>
+        <button id="pair-button" type="submit" class="primary">Connect
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+        </button>
+      </form>
+      <p id="pair-error" class="note" role="alert"></p>
+      <a class="guide-link" href="guide.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7.5L13 5v8.5H3zM5.5 7h5M5.5 9.5h5M5.5 12h3"/></svg>
+        <span><b>First time? See how to set it up</b>Step by step, with pictures. About two minutes.</span>
+      </a>
+    </section>
+
+    <div class="home__side">
+      <section id="pcs-block" class="card" aria-labelledby="pcs-title" hidden>
+        <h2 id="pcs-title">Your PCs</h2>
+        <ul id="pcs" class="pcs"></ul>
+      </section>
+
+      <section class="card card--help" aria-label="Help">
+        <details class="help">
+          <summary>Windows says "Windows protected your PC"</summary>
+          <p>The PC app isn't from the Microsoft Store, so Windows double-checks it the first time. Press <strong>More info</strong>, then <strong>Run anyway</strong>. It's open source, so anyone can read exactly what it does.</p>
+        </details>
+        <details class="help">
+          <summary>Is this safe?</summary>
+          <p>Everything between your PC and this device is encrypted end to end. The server that connects you never sees the secret part of the code, so it can't watch your screen or control your PC. Remove a device any time from the Chromebook Services window on your PC.</p>
+        </details>
+        <details class="help">
+          <summary>What does my PC need?</summary>
+          <p>Windows 10 or 11 with Google Chrome or Microsoft Edge. Steam is optional; it fills your game library. Keep the PC app open while you play.</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main id="library" class="view lib" hidden>
+  <header class="head head--lib">
+    <div>
+      <h1 id="pc-name">Your PC</h1>
+      <span id="status" class="status" data-state="connecting"><i></i><span id="status-text">connecting</span></span>
+    </div>
+    <nav class="actions" aria-label="Start">
+      <button type="button" data-play="desktop" class="primary">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></svg>Desktop
+      </button>
+      <button type="button" data-play="bigpicture">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 5h7a3 3 0 0 1 3 3v1a2.5 2.5 0 0 1-4.6 1.3L9.3 9.5H6.7l-.6.8A2.5 2.5 0 0 1 1.5 9V8a3 3 0 0 1 3-3zM5 7v2M4 8h2"/></svg>Big Picture
+      </button>
+      <button type="button" id="toggle-settings" aria-expanded="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h7m3 0h1m-11 7h2m3 0h6M11 3v3M6.5 10v3"/></svg>Settings
+      </button>
+    </nav>
+  </header>
+
+  <button type="button" id="retake" class="notice notice--btn" hidden>This PC is being used on another device. Use it here instead</button>
+
+  <section id="settings" class="card settings" hidden>
+    <label>Quality
+      <select id="set-quality"></select>
+    </label>
+    <label>Connection
+      <select id="set-conn">
+        <option value="auto">Automatic</option>
+        <option value="direct">Direct only</option>
+        <option value="relay">Through the relay only</option>
+      </select>
+    </label>
+    <label>Mouse speed
+      <select id="set-sens"></select>
+    </label>
+    <label>Volume
+      <span class="vol"><input id="set-volume" type="range" min="0" max="400" step="10"><output id="set-volume-out">100%</output></span>
+    </label>
+    <button type="button" id="forget" class="danger">Forget this PC</button>
+  </section>
+
+  <div class="lib__label">
+    <h2>Steam games</h2>
+    <p id="lib-note" class="note"></p>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<div id="stage" hidden>
+  <video id="video" autoplay playsinline muted disablepictureinpicture></video>
+  <canvas id="canvas" hidden></canvas>
+  <div id="pill" class="pill" hidden>Click to capture the mouse</div>
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <div class="panel__head">
+        <div id="now" class="now"></div>
+        <div id="stage-msg" class="msg">connecting</div>
+      </div>
+      <div class="row">
+        <button type="button" id="resume" class="primary" disabled>Play</button>
+        <button type="button" id="mouse-mode">mouse: game</button>
+        <button type="button" id="accel">movement: smooth</button>
+        <button type="button" id="cursor-toggle">cursor: hidden</button>
+      </div>
+      <div class="row">
+        <select id="stage-screen" aria-label="Screen" hidden></select>
+        <select id="stage-quality" aria-label="Quality"></select>
+        <select id="stage-sens" aria-label="Mouse speed"></select>
+        <label class="volume">Volume
+          <input id="stage-volume" type="range" min="0" max="400" step="10">
+          <output id="stage-volume-out">100%</output>
+        </label>
+      </div>
+      <div class="row keys" aria-label="Send keys">
+        <button type="button" data-keys="esc">Esc</button>
+        <button type="button" data-keys="alt+tab">Alt+Tab</button>
+        <button type="button" data-keys="alt+enter">Alt+Enter</button>
+        <button type="button" data-keys="alt+f4">Alt+F4</button>
+        <button type="button" data-keys="win">Windows key</button>
+      </div>
+      <div class="panel__foot">
+        <div id="stats" class="stats"></div>
+        <div class="row">
+          <button type="button" id="reconnect">Reconnect</button>
+          <button type="button" id="end">Back to library</button>
+        </div>
+      </div>
+      <p class="hint">Hold <kbd>Esc</kbd> to leave full screen and open this menu.</p>
+    </div>
+  </div>
+</div>
+
+<script src="secure.js"></script>
+<script src="play.js"></script>
+<script src="field.js"></script>
+</body>
+</html>

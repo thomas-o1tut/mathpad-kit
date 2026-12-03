@@ -1,0 +1,21 @@
+# Linewize / Qoria (Family Zone, Smoothwall) and Quora may not crawl, copy or index this site.
+User-agent: Quora-Bot
+Disallow: /
+
+User-agent: QuoraBot
+Disallow: /
+
+User-agent: Quora
+Disallow: /
+
+User-agent: Linewize
+Disallow: /
+
+User-agent: Qoria
+Disallow: /
+
+User-agent: FamilyZone
+Disallow: /
+
+User-agent: Smoothwall
+Disallow: /
