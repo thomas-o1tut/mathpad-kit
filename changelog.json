@@ -1,6 +1,11 @@
 {
   "entries": [
     {
+      "id": "music-playback-2026-12-03",
+      "date": "2026-12-03",
+      "text": "# **Music** playback fix\n\nThanks for reporting the 30-second playback bug!\n\n- Fixed **Music** getting stuck on 30-second clips\n- Updated **albums, artists and charts** to use YouTube Music directly\n- **Saved playlists** still work, including older songs\n- Improved **Listen Along** in **Group Chats** so friends get the same track\n\nThanks for helping us catch this!\n\n- Thomas Kowalski | contact @ dms"
+    },
+    {
       "id": "surprise-token-2026-12-01",
       "date": "2026-12-01",
       "text": "# **SURPRISE** Update\n\nYou asked, so it's back! Plus a bunch of fixes.\n\n- The **THOMAS TOKEN IS BACK** in the **bShop** - right next to **Christmas**\n- Your presses, shards and upgrades are all still there\n- New: **Sell and buy limiteds** in **bShop > Stocks**\n- **Much faster Group Chats** - long chats don't slow down anymore\n- Smoother site on **slower Chromebooks**\n- Fixed **Chromebook Services** stuck at 0 Mbps and stuck on connecting\n- Fixed the screen going to sleep in **Chromebook Services**\n- Fixed getting sent to **blocked links** when your site moves\n- Numerous other small fixes\n\nGood luck on that 1 in 40 million. Have a great week!\n\n- Thomas Kowalski | contact @ dms"
