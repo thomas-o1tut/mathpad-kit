@@ -8,8 +8,8 @@
   <title>ProjectO1</title>
   <meta name="description" content="ProjectO1 launcher">
   <meta name="theme-color" content="#060607">
-  <meta name="site-build" content="2a55b13a0166">
-  <meta name="site-shape" content="8c94ffe0ebe6">
+  <meta name="site-build" content="6d09d585276f">
+  <meta name="site-shape" content="0033afe431fb">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="move.js?v=af791900cf"></script>
   <script src="spread.js?v=5362807f59"></script>
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="resize.css?v=d7b1641d2d">
   <link rel="stylesheet" href="custom.css?v=9b13d9818b">
   <link rel="stylesheet" href="here.css?v=b1a287a29f">
-  <link rel="stylesheet" href="pages.css?v=18bf4d99d0">
+  <link rel="stylesheet" href="pages.css?v=360ea3fea2">
   <link rel="stylesheet" href="miami.css?v=45e0932160">
   <link rel="stylesheet" href="exalt-themes.css?v=e3d7797862">
   <link rel="stylesheet" href="mobile.css?v=565be4512c">
@@ -591,7 +591,16 @@
         <div class="library" id="library">
           <div class="library__bar">
             <input type="search" id="game-search" placeholder="Search games" aria-label="Search games" autocomplete="off">
+            <button class="bbtn" id="sponsor-settings" type="button" hidden>Optional ads and rewards</button>
           </div>
+          <aside class="library__sponsor" id="sponsor-card" aria-label="Advertisement" hidden>
+            <div>
+              <small>Advertisement · ProjectO1 preview</small>
+              <p><strong>Find a new look in the bShop</strong> · Browse avatar decor, profile effects and nameplates.</p>
+            </div>
+            <button class="bbtn" id="sponsor-bshop" type="button">Open bShop</button>
+            <button class="bbtn" id="sponsor-off" type="button">Turn ads off</button>
+          </aside>
           <div class="wall" id="wall"></div>
           <p class="library__note" id="wall-note" role="status" hidden></p>
           <button class="library__retry" type="button" id="wall-retry" hidden>Try again</button>
@@ -736,9 +745,34 @@
               <button type="button" data-view="tv" aria-pressed="false">TV</button>
               <button type="button" data-view="favs" aria-pressed="false">Favorites</button>
             </div>
+            <button type="button" class="cine-btn cine-btn--ghost" id="cinema-night">Movie Nights</button>
           </div>
           <div class="cinema__body" id="cinema-body"></div>
         </div>
+        <section class="cinema cine-night" id="movie-night" aria-labelledby="movie-night-title" hidden>
+          <header class="cinema__bar">
+            <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-back">Back to Movies + TV</button>
+            <h2 id="movie-night-title">Movie Nights</h2>
+          </header>
+          <div class="cine-night__body">
+            <img class="cine-night__poster" id="movie-night-poster" alt="" hidden>
+            <div>
+              <p class="cine-night__status" id="movie-night-status" role="status">Checking tonight’s screening…</p>
+              <h3 id="movie-night-film" hidden></h3>
+              <p id="movie-night-help" hidden>Watch at @thomas’s live position. Use CC in VidNest to choose available captions.</p>
+              <div class="cine-actions">
+                <button type="button" class="cine-btn" id="movie-night-join" hidden>Join screening</button>
+                <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-share" hidden>Copy invite</button>
+                <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-pause" hidden>Pause screening</button>
+                <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-end" hidden>End screening</button>
+              </div>
+            </div>
+          </div>
+          <div class="cine-night__watch" id="movie-night-watch" hidden>
+            <iframe id="movie-night-frame" title="Movie Night screening" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <p id="movie-night-play-note" role="status" hidden>Press Play inside the player to join the live screening.</p>
+          </div>
+        </section>
         <div class="cinema__player" id="cinema-player" hidden>
           <div class="cinema__player-bar">
             <button type="button" id="cinema-back" aria-label="Back">Back</button>
@@ -985,10 +1019,11 @@
         <div class="settings">
           <header class="settings__head">
             <h2 class="settings__title">Settings</h2>
-            <p class="settings__lead">How ThomasAI looks and behaves. Everything here is saved in this browser only.</p>
+            <p class="settings__lead">How ThomasAI looks and behaves.</p>
           </header>
           <div class="settings__layout">
             <nav class="settings__nav" aria-label="Settings sections">
+              <button type="button" data-goto="set-sponsor" hidden>Optional ads</button>
               <button type="button" data-goto="set-look" aria-current="true">Appearance</button>
               <button type="button" data-goto="set-layout">Layout</button>
               <button type="button" data-goto="set-quality">Quality</button>
@@ -997,6 +1032,24 @@
               <button type="button" data-goto="set-keys">Shortcuts</button>
             </nav>
             <div class="settings__main">
+          <section class="settings__card" id="set-sponsor" aria-labelledby="set-sponsor-title" hidden>
+            <div class="settings__cardhead">
+              <h3 class="settings__section" id="set-sponsor-title">Optional ads</h3>
+              <p class="settings__cardhint">Show a ProjectO1 promo in the Games library. Leave ads enabled on your account to unlock one-time rewards. Turning ads off resets time toward unclaimed rewards.</p>
+            </div>
+            <label class="settings__switch" id="sponsor-switch" hidden>
+              <input type="checkbox" id="sponsor-choice">
+              <span class="settings__switchtrack" aria-hidden="true"></span>
+              <span class="settings__switchwords">
+                <span class="settings__switchname">Show optional ads</span>
+                <span class="settings__switchhint">Your choice is saved to your Group Chats account.</span>
+              </span>
+            </label>
+            <button class="bbtn" id="sponsor-sign-in" type="button" hidden>Sign in to Group Chats</button>
+            <ul class="sponsor-rewards" id="sponsor-rewards"></ul>
+            <button class="bbtn bbtn--main" id="sponsor-claim" type="button" hidden>Claim available rewards</button>
+            <p class="settings__note" id="sponsor-status" role="status"></p>
+          </section>
           <section class="settings__card" id="set-look" aria-labelledby="set-look-title">
           <div class="settings__cardhead">
             <h3 class="settings__section" id="set-look-title">Theme</h3>
@@ -1243,9 +1296,9 @@
   <script src="work.js?v=b9ac1ac6db"></script>
   <script src="web.js?v=75b2387698"></script>
   <script src="music.js?v=6efc7c9b6b"></script>
-  <script src="movies.js?v=99d9faaedd"></script>
+  <script src="movies.js?v=a89cf9427a"></script>
   <script src="manga.js?v=7acc677079"></script>
-  <script src="badges.js?v=6f404021d6"></script>
+  <script src="badges.js?v=f1c14b5483"></script>
   <script src="announcements.js?v=58b0674c67"></script>
   <script src="donations.js?v=332b74e652"></script>
   <script src="suggestions.js?v=e3273dcffb"></script>
@@ -1253,11 +1306,11 @@
   <script src="chats.js?v=a04d79afb8"></script>
   <script src="canes.js?v=aef4081f72"></script>
   <script src="token.js?v=eb2c3e4b4c"></script>
-  <script src="bits.js?v=a26eafb2b1"></script>
+  <script src="bits.js?v=58f6658ff0"></script>
   <script src="heat-committee.js?v=c12795fb94"></script>
   <script src="settings.js?v=b63d4bd773"></script>
   <script src="theme-editor.js?v=e0a70878cf"></script>
-  <script src="shell.js?v=b754cf50c3"></script>
+  <script src="shell.js?v=6496edc3de"></script>
   <script src="layout.js?v=9c1d277282"></script>
   <script src="resize.js?v=06d2188969"></script>
   <script src="here.js?v=2331f263e8"></script>
