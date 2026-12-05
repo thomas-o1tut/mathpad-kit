@@ -8,8 +8,8 @@
   <title>ProjectO1</title>
   <meta name="description" content="ProjectO1 launcher">
   <meta name="theme-color" content="#060607">
-  <meta name="site-build" content="6d09d585276f">
-  <meta name="site-shape" content="0033afe431fb">
+  <meta name="site-build" content="1a71e4131afa">
+  <meta name="site-shape" content="61fe894dd290">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="move.js?v=af791900cf"></script>
   <script src="spread.js?v=5362807f59"></script>
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="resize.css?v=d7b1641d2d">
   <link rel="stylesheet" href="custom.css?v=9b13d9818b">
   <link rel="stylesheet" href="here.css?v=b1a287a29f">
-  <link rel="stylesheet" href="pages.css?v=360ea3fea2">
+  <link rel="stylesheet" href="pages.css?v=830617dd88">
   <link rel="stylesheet" href="miami.css?v=45e0932160">
   <link rel="stylesheet" href="exalt-themes.css?v=e3d7797862">
   <link rel="stylesheet" href="mobile.css?v=565be4512c">
@@ -744,23 +744,21 @@
               <button type="button" data-view="movies" aria-pressed="false">Movies</button>
               <button type="button" data-view="tv" aria-pressed="false">TV</button>
               <button type="button" data-view="favs" aria-pressed="false">Favorites</button>
+              <button type="button" id="cinema-night" data-view="night" aria-pressed="false">Movie Nights</button>
             </div>
-            <button type="button" class="cine-btn cine-btn--ghost" id="cinema-night">Movie Nights</button>
           </div>
           <div class="cinema__body" id="cinema-body"></div>
-        </div>
-        <section class="cinema cine-night" id="movie-night" aria-labelledby="movie-night-title" hidden>
-          <header class="cinema__bar">
-            <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-back">Back to Movies + TV</button>
-            <h2 id="movie-night-title">Movie Nights</h2>
-          </header>
+        <section class="cine-night" id="movie-night" aria-labelledby="movie-night-title" hidden>
           <div class="cine-night__body">
             <img class="cine-night__poster" id="movie-night-poster" alt="" hidden>
             <div>
+              <h2 id="movie-night-title">Movie Nights</h2>
               <p class="cine-night__status" id="movie-night-status" role="status">Checking tonight’s screening…</p>
               <h3 id="movie-night-film" hidden></h3>
               <p id="movie-night-help" hidden>Watch at @thomas’s live position. Use CC in VidNest to choose available captions.</p>
+              <p id="movie-night-main-hint" hidden><a href="https://mathlab.cineplay.win/?movie-night=1#thomasai">Open Movie Nights on main</a> to host with the main @thomas account.</p>
               <div class="cine-actions">
+                <button type="button" class="cine-btn cinema__play" id="movie-night-host" aria-controls="movie-night-picker" aria-expanded="false" hidden>Host Movie Night</button>
                 <button type="button" class="cine-btn" id="movie-night-join" hidden>Join screening</button>
                 <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-share" hidden>Copy invite</button>
                 <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-pause" hidden>Pause screening</button>
@@ -768,11 +766,23 @@
               </div>
             </div>
           </div>
+          <section class="cine-night__picker" id="movie-night-picker" aria-labelledby="movie-night-picker-title" hidden>
+            <header class="cine-night__picker-head">
+              <h3 id="movie-night-picker-title">Choose a movie</h3>
+              <button type="button" class="cine-btn cine-btn--ghost" id="movie-night-cancel">Cancel</button>
+            </header>
+            <label class="cine-night__query">Movie title
+              <input type="search" id="movie-night-search" placeholder="Search movies" autocomplete="off">
+            </label>
+            <p id="movie-night-search-status" role="status" hidden></p>
+            <div class="cine-night__results" id="movie-night-results"></div>
+          </section>
           <div class="cine-night__watch" id="movie-night-watch" hidden>
             <iframe id="movie-night-frame" title="Movie Night screening" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
             <p id="movie-night-play-note" role="status" hidden>Press Play inside the player to join the live screening.</p>
           </div>
         </section>
+        </div>
         <div class="cinema__player" id="cinema-player" hidden>
           <div class="cinema__player-bar">
             <button type="button" id="cinema-back" aria-label="Back">Back</button>
@@ -1296,7 +1306,7 @@
   <script src="work.js?v=b9ac1ac6db"></script>
   <script src="web.js?v=75b2387698"></script>
   <script src="music.js?v=6efc7c9b6b"></script>
-  <script src="movies.js?v=a89cf9427a"></script>
+  <script src="movies.js?v=6e54f5a00d"></script>
   <script src="manga.js?v=7acc677079"></script>
   <script src="badges.js?v=f1c14b5483"></script>
   <script src="announcements.js?v=58b0674c67"></script>
