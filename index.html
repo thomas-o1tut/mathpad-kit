@@ -8,8 +8,8 @@
   <title>ProjectO1</title>
   <meta name="description" content="ProjectO1 launcher">
   <meta name="theme-color" content="#060607">
-  <meta name="site-build" content="1a71e4131afa">
-  <meta name="site-shape" content="61fe894dd290">
+  <meta name="site-build" content="dbe2ab5e702e">
+  <meta name="site-shape" content="a2129eda2b97">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="move.js?v=af791900cf"></script>
   <script src="spread.js?v=5362807f59"></script>
@@ -143,13 +143,16 @@
           }
         } catch (e) { /* none */ }
         // Overwrite the browser's saved copy of the page itself with the new one.
-        try { jobs.push(fetch(location.pathname, { cache: 'reload', credentials: 'same-origin' })); } catch (e) { /* skip */ }
+        // A launcher can set <base> to its asset host. Reload the actual page's
+        // address so the launcher and its Group Chats session stay together.
+        var next = new URL(location.href);
+        next.searchParams.set('u', version);
+        try { jobs.push(fetch(new URL(next.pathname, next.origin), { cache: 'reload', credentials: 'same-origin' })); } catch (e) { /* skip */ }
         var gone = false;
         var go = function () {
           if (gone) return;
           gone = true;
-          var search = location.search.replace(/([?&])u=[^&]*&?/, '$1').replace(/[?&]$/, '');
-          location.replace(location.pathname + (search ? search + '&' : '?') + 'u=' + encodeURIComponent(version) + location.hash);
+          location.replace(next.href);
         };
         Promise.all(jobs.map(function (job) { return job.catch(function () {}); })).then(go, go);
         setTimeout(go, 4000);
@@ -1306,7 +1309,7 @@
   <script src="work.js?v=b9ac1ac6db"></script>
   <script src="web.js?v=75b2387698"></script>
   <script src="music.js?v=6efc7c9b6b"></script>
-  <script src="movies.js?v=6e54f5a00d"></script>
+  <script src="movies.js?v=3011af1080"></script>
   <script src="manga.js?v=7acc677079"></script>
   <script src="badges.js?v=f1c14b5483"></script>
   <script src="announcements.js?v=58b0674c67"></script>
