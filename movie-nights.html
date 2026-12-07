@@ -8,12 +8,12 @@
   <title>ProjectO1</title>
   <meta name="description" content="ProjectO1 launcher">
   <meta name="theme-color" content="#060607">
-  <meta name="site-build" content="d66e6bad1c50">
-  <meta name="site-shape" content="39cbe201700e">
+  <meta name="site-build" content="f793d91b4409">
+  <meta name="site-shape" content="5a7b4414f74b">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="move.js?v=af791900cf"></script>
   <script src="spread.js?v=5362807f59"></script>
-  <script src="po1key.js?v=d976501b58"></script>
+  <script src="po1key.js?v=71456056e4"></script>
   <!-- Update Orion speed-ups: the look's own sheet (graphite.css) is fetched straight away
        instead of after the theme script runs; the fonts come in one request (the plain
        Geist font was downloaded but never used); the avatar-decoration sheet (bits-frames.css,
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="resize.css?v=d7b1641d2d">
   <link rel="stylesheet" href="custom.css?v=9b13d9818b">
   <link rel="stylesheet" href="here.css?v=b1a287a29f">
-  <link rel="stylesheet" href="pages-night-2c97922d79.css">
+  <link rel="stylesheet" href="pages-night-a619b42779.css">
   <link rel="stylesheet" href="miami.css?v=45e0932160">
   <link rel="stylesheet" href="exalt-themes.css?v=e3d7797862">
   <link rel="stylesheet" href="mobile.css?v=565be4512c">
@@ -116,7 +116,10 @@
       };
 
       var refreshing = false;
-      function hardRefresh(version) {
+      // reveal: instead of a plain refresh, the new build's reveal.js loads the new site
+      // under this one and chips this one away (the takeover, 6 Dec 2026). Any problem
+      // with it ends in the plain refresh.
+      function hardRefresh(version, reveal) {
         if (refreshing) return;
         // Twice at most per new version in this tab, so a cache that keeps serving the
         // old page can't make it refresh forever.
@@ -154,8 +157,21 @@
           gone = true;
           location.replace(next.href);
         };
-        Promise.all(jobs.map(function (job) { return job.catch(function () {}); })).then(go, go);
-        setTimeout(go, 4000);
+        var started = false;
+        var after = function () {
+          if (started) return;
+          started = true;
+          if (!reveal) return go();
+          var s = document.createElement('script');
+          s.src = 'reveal.js?v=' + encodeURIComponent(version);
+          s.onload = function () {
+            try { if (window.po1Reveal) window.po1Reveal({ href: next.href, go: go }); else go(); } catch (e) { go(); }
+          };
+          s.onerror = go;
+          document.head.appendChild(s);
+        };
+        Promise.all(jobs.map(function (job) { return job.catch(function () {}); })).then(after, after);
+        setTimeout(after, 4000);
       }
 
       // Group Chats needs the newest version to talk to the backend, so someone on it
@@ -275,6 +291,25 @@
         (document.body || document.documentElement).appendChild(box);
       }
 
+      // The takeover waits while the tab is in the background (so it's seen) and while a
+      // call, movie or music is going (so nothing is cut off), then runs by itself.
+      // Only real playing counts here (busy() also counts just having Movies or Music open).
+      function playing() {
+        var media = document.querySelectorAll('audio, video');
+        for (var i = 0; i < media.length; i++) if (!media[i].paused && !media[i].muted) return true;
+        return !!document.querySelector('.chatcall:not([hidden]), .is-in-call');
+      }
+      var takeoverTimer = 0;
+      function takeover(version) {
+        if (refreshing || takeoverTimer) return;
+        if (document.hidden || playing()) {
+          takeoverTimer = setTimeout(function () { takeoverTimer = 0; takeover(version); }, 3000);
+          return;
+        }
+        reopenHere();
+        hardRefresh(version, true);
+      }
+
       function found(version, now) {
         newer = version;
         // Just opened (or brought back after a browser restart): nothing is in the middle.
@@ -299,6 +334,9 @@
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (data) {
             if (!data || !data.v || data.v === build) return;
+            // A release with reveal: the new site takes over this page in front of you
+            // (reveal.js), for everyone, Group Chats included.
+            if (data.reveal && !now) return takeover(data.v);
             // A big release says force: everyone refreshes now, whatever they are doing.
             if (data.force) { reopenChats(); return hardRefresh(data.v); }
             // Only styles changed: swap them in place, no refresh at all.
@@ -461,7 +499,8 @@
                 <span class="tab__label">Manga</span>
               </button></li>
                   <!-- Live TV back on beta 18 Nov 2026 on CometPlayer (owner). -->
-                  <li><button class="tab" type="button" data-page="live" aria-label="Live TV">
+                  <!-- Greyed out for now (owner, 2026-12-06). -->
+                  <li><button class="tab" type="button" data-page="live" aria-label="Live TV" disabled title="Coming back soon">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 6.500h15v10h-15zM7 3l3 3.500L13 3M14.500 9.500v.01"/></svg>
                 <span class="tab__label">Live TV</span>
               </button></li>
@@ -496,6 +535,12 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 14.500h5M8 17h4M10 2.500a5 5 0 0 0-3 9c.600.500 1 1.200 1 2v.500h4V13.500c0-.800.400-1.500 1-2a5 5 0 0 0-3-9z"/></svg>
                 <span class="tab__label">Suggestions</span>
               </button></li>
+                  <li><button class="tab" type="button" data-page="rewards" aria-label="Ad rewards (early)" id="rewards-tab" hidden>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v3H3zM4 11v6h12v-6M10 8v9M10 8S8.500 3.500 6.500 4.500 8 8 10 8zm0 0s1.500-4.500 3.500-3.500S12 8 10 8z"/></svg>
+                <span class="tab__label">Ad rewards</span>
+                <span class="tab__early" aria-hidden="true">Early</span>
+                <span class="tab__badge" id="rewards-badge" hidden></span>
+              </button></li>
               </ul>
         </section>
         <section class="tabgroup" data-group="more">
@@ -525,7 +570,7 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 9.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 16.500c0-3 2.500-5 5.500-5s5.500 2 5.500 5M13 3.800a3 3 0 0 1 0 5.400M14.500 11.800c2.200.6 3.500 2.300 3.500 4.700"/></svg>
                 <span class="tab__label">Community server</span>
               </a></li>
-                  <li><a class="tab" href="https://docs.google.com/document/d/1Bv_6EH7KdVF_RumGsfwBYTcsYSIAtRE9C1XMFY4K05U/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Backups, opens the list of backup links in a new tab" title="If this site is ever taken down, the backup links are here">
+                  <li><a class="tab" href="https://docs.google.com/document/d/1am7p6Nv7Hi2ASZQB7enuxjHH4trGztehUYhyeozv9wU/edit?usp=sharing" target="_blank" rel="noopener" aria-label="Backups, opens the list of backup links in a new tab" title="If this site is ever taken down, the backup links are here">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.500h14v3H3zM4.500 7.500v8.500h11V7.500M8 11h4"/></svg>
                 <span class="tab__label">Backups</span>
               </a></li>
@@ -594,14 +639,14 @@
         <div class="library" id="library">
           <div class="library__bar">
             <input type="search" id="game-search" placeholder="Search games" aria-label="Search games" autocomplete="off">
-            <button class="bbtn" id="sponsor-settings" type="button" hidden>Optional ads and rewards</button>
+            <button class="bbtn" id="sponsor-settings" type="button" hidden>Ad rewards</button>
           </div>
           <aside class="library__sponsor" id="sponsor-card" aria-label="Advertisement" hidden>
             <div>
-              <small>Advertisement · ProjectO1 preview</small>
-              <p><strong>Find a new look in the bShop</strong> · Browse avatar decor, profile effects and nameplates.</p>
+              <small>Sponsored · Ads are on</small>
+              <p><strong>Thanks for keeping ads on.</strong> Visiting our sponsor helps keep ThomasAI free.</p>
             </div>
-            <button class="bbtn" id="sponsor-bshop" type="button">Open bShop</button>
+            <button class="bbtn" id="sponsor-bshop" type="button" data-sponsor-link>Open sponsor page</button>
             <button class="bbtn" id="sponsor-off" type="button">Turn ads off</button>
           </aside>
           <div class="wall" id="wall"></div>
@@ -992,6 +1037,48 @@
           </div>
         </div>
       </section>
+      <section class="page" id="page-rewards" aria-label="Ad rewards" hidden>
+        <div class="adrw">
+          <header class="adrw__head">
+            <h2 class="adrw__title">Ad rewards</h2>
+            <p class="adrw__lead">Turn on optional ads and keep them on to unlock free rewards. Time only counts while ThomasAI is open in front, and every few minutes you'll be asked if you're still there. While ads are on, about once every 2 minutes a click on the site also opens a sponsor page in a new tab. Turn ads off and that stops right away, but the time on rewards you haven't claimed resets.</p>
+          </header>
+          <div class="adrw__early" id="sponsor-early" hidden>
+            <span class="adrw__rocket" id="sponsor-rocket" aria-hidden="true"></span>
+            <div class="adrw__earlytext">
+              <p class="adrw__earlytitle"><span class="early-tag">Early</span> The Rocket checkmark</p>
+              <p class="adrw__earlybody" id="sponsor-early-body">Ad rewards are here early! Turn ads on before Apollo comes out and you're helping keep the site running, and you'll get a special Rocket checkmark when Apollo launches.</p>
+            </div>
+          </div>
+          <section class="adrw__panel" aria-label="Your ads">
+            <div class="adrw__state">
+              <p class="adrw__now" id="sponsor-now">Ads are off</p>
+              <p class="adrw__sub" id="sponsor-sub">Turn them on to start the clock.</p>
+            </div>
+            <label class="settings__switch adrw__switch" id="sponsor-switch" hidden>
+              <input type="checkbox" id="sponsor-choice">
+              <span class="settings__switchtrack" aria-hidden="true"></span>
+              <span class="settings__switchwords"><span class="settings__switchname">Show optional ads</span></span>
+            </label>
+            <button class="bbtn bbtn--main" id="sponsor-sign-in" type="button" hidden>Sign in</button>
+            <div class="adrw__track" id="sponsor-track" aria-hidden="true"><i id="sponsor-fill"></i></div>
+          </section>
+          <div class="adrw__bar">
+            <h3 class="adrw__h">Rewards</h3>
+            <button class="bbtn bbtn--main" id="sponsor-claim" type="button" hidden>Claim rewards</button>
+          </div>
+          <ol class="adrw__grid" id="sponsor-rewards"></ol>
+          <p class="adrw__status" id="sponsor-status" role="status"></p>
+          <div class="supportcard adrw__support">
+            <div class="supportcard__text">
+              <span class="supportcard__label">Support us for free</span>
+              <span class="supportcard__hint">Opens a sponsor page in a new tab. Works with ads on or off. It doesn't give rewards; it just helps the site.</span>
+            </div>
+            <button class="bbtn" type="button" data-sponsor-link>Open sponsor page</button>
+          </div>
+          <p class="adrw__fine">Each reward can be claimed once per account. Rewards stay on the account that earned them and can't be traded or gifted.</p>
+        </div>
+      </section>
       <section class="page" id="page-donations" aria-label="Donations" hidden>
         <div class="donate">
           <h2 class="donate__title">Donations</h2>
@@ -1036,7 +1123,6 @@
           </header>
           <div class="settings__layout">
             <nav class="settings__nav" aria-label="Settings sections">
-              <button type="button" data-goto="set-sponsor" hidden>Optional ads</button>
               <button type="button" data-goto="set-look" aria-current="true">Appearance</button>
               <button type="button" data-goto="set-layout">Layout</button>
               <button type="button" data-goto="set-quality">Quality</button>
@@ -1045,24 +1131,6 @@
               <button type="button" data-goto="set-keys">Shortcuts</button>
             </nav>
             <div class="settings__main">
-          <section class="settings__card" id="set-sponsor" aria-labelledby="set-sponsor-title" hidden>
-            <div class="settings__cardhead">
-              <h3 class="settings__section" id="set-sponsor-title">Optional ads</h3>
-              <p class="settings__cardhint">Show a ProjectO1 promo in the Games library. Leave ads enabled on your account to unlock one-time rewards. Turning ads off resets time toward unclaimed rewards.</p>
-            </div>
-            <label class="settings__switch" id="sponsor-switch" hidden>
-              <input type="checkbox" id="sponsor-choice">
-              <span class="settings__switchtrack" aria-hidden="true"></span>
-              <span class="settings__switchwords">
-                <span class="settings__switchname">Show optional ads</span>
-                <span class="settings__switchhint">Your choice is saved to your Group Chats account.</span>
-              </span>
-            </label>
-            <button class="bbtn" id="sponsor-sign-in" type="button" hidden>Sign in to Group Chats</button>
-            <ul class="sponsor-rewards" id="sponsor-rewards"></ul>
-            <button class="bbtn bbtn--main" id="sponsor-claim" type="button" hidden>Claim available rewards</button>
-            <p class="settings__note" id="sponsor-status" role="status"></p>
-          </section>
           <section class="settings__card" id="set-look" aria-labelledby="set-look-title">
           <div class="settings__cardhead">
             <h3 class="settings__section" id="set-look-title">Theme</h3>
@@ -1311,7 +1379,7 @@
   <script src="music.js?v=6efc7c9b6b"></script>
   <script src="movies-night-ff051a6798.js"></script>
   <script src="manga.js?v=7acc677079"></script>
-  <script src="badges.js?v=f1c14b5483"></script>
+  <script src="badges.js?v=40929c72c2"></script>
   <script src="announcements.js?v=58b0674c67"></script>
   <script src="donations.js?v=332b74e652"></script>
   <script src="suggestions.js?v=e3273dcffb"></script>
@@ -1319,7 +1387,7 @@
   <script src="chats.js?v=3af25b8801"></script>
   <script src="canes.js?v=aef4081f72"></script>
   <script src="token.js?v=eb2c3e4b4c"></script>
-  <script src="bits.js?v=58f6658ff0"></script>
+  <script src="bits.js?v=7aa0bfe9cd"></script>
   <script src="heat-committee.js?v=c12795fb94"></script>
   <script src="settings.js?v=b63d4bd773"></script>
   <script src="theme-editor.js?v=e0a70878cf"></script>
