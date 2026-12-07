@@ -2,85 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Project O3 release gate (5 Dec 2026): covers the site until Mon 7 Dec 9:20 AM Central, then does nothing. -->
+  <script src="countdown.js?v=4a43c6976d" data-gate></script>
   <script>/* Crawler block (owner, 29 Nov 2026): Linewize / Qoria (Family Zone, Smoothwall) and Quora get an empty page. Same list as backend/shield.mjs BLOCKED_AGENT and robots.txt. */
     (function () { if (/quora|qoria|linewize|family ?zone|smoothwall/i.test(navigator.userAgent || '')) { if (window.stop) window.stop(); document.documentElement.innerHTML = ''; } })();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ProjectO1</title>
+  <title>Home | Schoology</title>
   <meta name="description" content="ProjectO1 launcher">
   <meta name="theme-color" content="#060607">
-  <meta name="site-build" content="f793d91b4409">
-  <meta name="site-shape" content="5a7b4414f74b">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="site-build" content="13f66de3de82">
+  <meta name="site-shape" content="e9ca7030b0f4">
+  <!-- Tab disguise (owner, 4 Dec 2026): the tab looks like a Schoology home tab. assets/favicon.svg stays: other links ping it. -->
+  <link rel="icon" href="assets/sgy.ico" type="image/x-icon">
   <script src="move.js?v=af791900cf"></script>
   <script src="spread.js?v=5362807f59"></script>
   <script src="po1key.js?v=71456056e4"></script>
+  <!-- Panic screen (owner, 5 Dec 2026): ` covers the page with a plain school dashboard until ` again. -->
+  <script src="panic.js?v=3e14914de4"></script>
   <!-- Update Orion speed-ups: the look's own sheet (graphite.css) is fetched straight away
        instead of after the theme script runs; the fonts come in one request (the plain
        Geist font was downloaded but never used); the avatar-decoration sheet (bits-frames.css,
        the biggest one) no longer holds up the first paint; and the address the Markdown
        helpers come from is dialled early. -->
-  <link rel="preload" href="graphite.css?v=7b1c0def41" as="style">
+  <link rel="preload" href="graphite.css?v=cf8d20f788" as="style">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="styles.css?v=734349b9b9">
-  <link rel="stylesheet" href="dashboard.css?v=5cfd190fdb" id="sheet">
+  <link rel="stylesheet" href="dashboard.css?v=ebb7339f57" id="sheet">
   <link rel="stylesheet" href="bits-frames.css?v=33187787df" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="bits-frames.css?v=33187787df"></noscript>
-  <link rel="stylesheet" href="bits.css?v=e9015a2f92">
+  <link rel="stylesheet" href="bits.css?v=b7c813ff24">
   <link rel="stylesheet" href="pfx.css?v=3aa188e232g">
   <link rel="stylesheet" href="polls.css?v=47154ee5ca">
-  <link rel="stylesheet" href="playlists.css?v=e912160997">
+  <link rel="stylesheet" href="playlists.css?v=25fb39cd38">
   <link rel="stylesheet" href="resize.css?v=d7b1641d2d">
-  <link rel="stylesheet" href="custom.css?v=9b13d9818b">
+  <link rel="stylesheet" href="custom.css?v=2ba723a087">
   <link rel="stylesheet" href="here.css?v=b1a287a29f">
-  <link rel="stylesheet" href="pages.css?v=8c789edc0e">
+  <link rel="stylesheet" href="pages.css?v=bd8db1fe71">
   <link rel="stylesheet" href="miami.css?v=45e0932160">
   <link rel="stylesheet" href="exalt-themes.css?v=e3d7797862">
   <link rel="stylesheet" href="mobile.css?v=565be4512c">
-  <link rel="stylesheet" href="orion.css?v=7d30706ce3">
+  <link rel="stylesheet" href="orion.css?v=49757f35ed">
   <link rel="stylesheet" href="orion-chats.css?v=c836361f2b">
   <!-- Project O2 look (beta only): monochrome Exalt with the oil paint; the default here. -->
   <link rel="stylesheet" href="o2.css?v=2bc8b18da9">
   <!-- ThomasAI Still (beta, 27 Nov 2026): the minimal, clean look; the default here. -->
-  <link rel="stylesheet" href="still.css?v=aa5f4a3434">
+  <link rel="stylesheet" href="still.css?v=cde98a3ead">
   <link rel="stylesheet" href="ports.css?v=6f62846beb">
   <!-- Experiments (29 Nov 2026): a richer background for ThomasAI Still,
        and Layouts (Side menu / Top tabs / Dock) in Settings. -->
-  <link rel="stylesheet" href="backdrop.css?v=fec83c63c8">
+  <link rel="stylesheet" href="backdrop.css?v=623bd41e30">
   <link rel="stylesheet" href="layout.css?v=4a3cf84438">
   <link rel="stylesheet" href="launcher.css?v=9b5423b80b">
-  <link rel="stylesheet" href="cursors.css?v=a4de163209">
+  <link rel="stylesheet" href="cursors.css?v=d5ee34e2b8">
   <link rel="stylesheet" href="chats-x.css?v=7d4a246b7b">
-  <link rel="stylesheet" href="models-x.css?v=5caec614a7">
+  <link rel="stylesheet" href="models-x.css?v=cd1d9bebd5">
   <link rel="stylesheet" href="roblox.css?v=91856ee7d1">
-  <link rel="stylesheet" href="buttons.css?v=22cce1dff2">
+  <link rel="stylesheet" href="buttons.css?v=387a210e25">
+  <link rel="stylesheet" href="mono.css?v=a1f6d4500e">
+  <link rel="stylesheet" href="themes-o3.css?v=9162290f5d">
+  <script>
+    // Cursor theme (Settings > Cursor, 5 Dec 2026): one small sheet from assets/cursors/t/.
+    try {
+      var cursorTheme = localStorage.getItem('po1-cursor');
+      if (cursorTheme && /^[a-z0-9-]+$/.test(cursorTheme)) {
+        var cursorSheet = document.createElement('link');
+        cursorSheet.rel = 'stylesheet';
+        cursorSheet.id = 'cursor-theme';
+        cursorSheet.href = 'assets/cursors/t/' + cursorTheme + '.css';
+        document.head.appendChild(cursorSheet);
+      }
+    } catch (e) { /* the default cursors stay */ }
+  </script>
   <script>
     // Applies the chosen theme before the page first draws. See settings.js.
     try {
       var theme = localStorage.getItem('po1-theme');
-      if (!theme || /^(thomasai|classic|signal)$/.test(theme)) theme = 'still';
+      if (!theme || /^(thomasai|classic|signal)$/.test(theme)) theme = 'mono';
+      // ThomasAI Mono (4 Dec 2026) is the new look: everyone moves to it once (custom themes stay).
+      if (!localStorage.getItem('po1-mono1')) { if (theme !== 'custom') theme = 'mono'; localStorage.setItem('po1-mono1', '1'); }
       if (theme === 'miami' && Date.now() > Date.UTC(2026, 11, 3, 8) && (localStorage.getItem('po1-owned-themes') || '').indexOf('"miami"') < 0) theme = 'still';
       if (localStorage.getItem('po1-theme') !== theme) localStorage.setItem('po1-theme', theme);
       document.documentElement.classList.add('g');
-      document.getElementById('sheet').href = 'graphite.css?v=7b1c0def41';
+      document.getElementById('sheet').href = 'graphite.css?v=cf8d20f788';
       var accent = localStorage.getItem('po1-accent');
       if (accent) document.documentElement.dataset.accent = accent;
       document.documentElement.dataset.theme = theme;
-      if (/^(glass|aero|aurora|nebula|sakura|neon)$/.test(theme)) document.documentElement.dataset.glass = '';
-      if (/^(aero|aurora|nebula|sakura|neon)$/.test(theme)) document.documentElement.dataset.photo = '';
+      // Since 5 Dec 2026 every look except your own custom theme is built on Mono (data-mono):
+      // the themes repaint its colours (themes-o3.css) and bring their own background.
+      var onMono = true;   // your own themes too, since the Theme Studio (5 Dec 2026, custom-theme.js)
+      if (onMono) document.documentElement.dataset.mono = '';
+      if (onMono && /^(paper|sakura|bliss)$/.test(theme)) document.documentElement.dataset.light = '';
+      // Mono replaces these layers; mono.js turns them back on for custom themes.
+      if (onMono) Array.prototype.forEach.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { if (/(?:^|\/)(buttons|launcher|layout|chats-x|still|o2|miami)\.css(?:[?#]|$)/.test(l.getAttribute('href') || '')) l.media = 'not all'; });
+      // Mono's colour (Settings > Background) and its first-load intro (mono.js), 5 Dec 2026.
+      if (theme === 'mono') {
+        var mtint = localStorage.getItem('po1-mono-tint');
+        if (mtint && mtint !== 'crimson') document.documentElement.dataset.mtint = mtint;
+        if (!sessionStorage.getItem('po1-mintro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('m-intro');
+      }
       var layout = localStorage.getItem('po1-layout');
       if (layout === 'top' || layout === 'dock') document.documentElement.dataset.layout = layout;
     } catch (e) {
-      document.documentElement.dataset.theme = 'still';
+      document.documentElement.dataset.theme = 'mono';
       document.documentElement.classList.add('g');
-      document.getElementById('sheet').href = 'graphite.css?v=7b1c0def41';
+      document.getElementById('sheet').href = 'graphite.css?v=cf8d20f788';
     }
   </script>
-  <script src="custom-theme.js?v=bc71b372b9"></script>
+  <script src="custom-theme.js?v=da68c3e0e1"></script>
   <script>
-    if (!/^#(?:thomasai|ports|join=|playlist=)/.test(location.hash) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+    // Mono has its own short entrance (mono.js), so the prism loader doesn't run there.
+    if (!/^#(?:thomasai|ports|join=|playlist=)/.test(location.hash) && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.theme !== 'mono') document.documentElement.classList.add('intro');
   </script>
   <script>
     // Updates for everyone. Each build stamps a version into the meta above and into
@@ -274,19 +308,39 @@
       function ask(version) {
         if (refreshing || skipped() === version || document.getElementById('po1-update')) return;
         var css = document.createElement('style');
-        css.textContent = '#po1-update{position:fixed;left:50%;bottom:20px;z-index:2147483001;transform:translateX(-50%);display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;color:#e9e8e4;background:#141416;border:1px solid rgb(233 232 228 / .14);border-radius:10px;box-shadow:0 12px 36px rgb(0 0 0 / .5);font:400 14px/1.4 "Google Sans",system-ui,sans-serif}' +
-          '#po1-update p{margin:0;flex:1 1 220px}#po1-update b{display:block;font-weight:600}#po1-update span{color:#a3a4aa;font-size:13px}' +
-          '#po1-update div{display:flex;gap:8px}#po1-update button{min-height:34px;padding:0 14px;border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}' +
-          '#po1-update .go{color:#060607;background:#e9e8e4}#po1-update .later{color:#e9e8e4;background:rgb(233 232 228 / .1)}#po1-update button:hover{opacity:.86}#po1-update button:focus-visible{outline:2px solid #e9e8e4;outline-offset:2px}';
+        // Update card (redone 2026-12-06): plain Mono card, bottom right, Esc = Not now.
+        css.textContent = '#po1-update{position:fixed;right:20px;bottom:20px;z-index:2147483001;box-sizing:border-box;width:360px;max-width:calc(100vw - 32px);padding:16px;color:#ededed;background:#0a0a0a;border:1px solid rgb(255 255 255 / .12);border-radius:12px;box-shadow:0 1px 0 rgb(255 255 255 / .04) inset,0 18px 48px -12px rgb(0 0 0 / .8);font:400 14px/1.45 Geist,"Google Sans",system-ui,sans-serif;animation:po1up .28s cubic-bezier(.2,.7,.2,1)}' +
+          '@keyframes po1up{from{opacity:0;transform:translateY(8px)}}@media (prefers-reduced-motion:reduce){#po1-update{animation:none}}' +
+          '#po1-update .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#po1-update b{font-weight:600;font-size:14px;letter-spacing:-.01em}' +
+          '#po1-update small{color:#6b6b6b;font:400 11px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap}' +
+          '#po1-update p{margin:6px 0 0;color:#a1a1a1;font-size:13px}' +
+          '#po1-update .row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgb(255 255 255 / .08)}' +
+          '#po1-update button{height:32px;padding:0 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}' +
+          '#po1-update .later{color:#a1a1a1;background:transparent;border:1px solid rgb(255 255 255 / .12)}#po1-update .later:hover{color:#ededed;border-color:rgb(255 255 255 / .28)}' +
+          '#po1-update .go{color:#0a0a0a;background:#ededed;border:1px solid #ededed}#po1-update .go:hover{background:#fff;border-color:#fff}#po1-update .go:disabled{opacity:.6;cursor:default}' +
+          '#po1-update button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+          '@media (max-width:600px){#po1-update{left:16px;right:16px;bottom:16px;width:auto;max-width:none}#po1-update .row button{flex:1}}';
         var box = document.createElement('div');
         box.id = 'po1-update';
         box.setAttribute('role', 'status');
-        box.innerHTML = '<p><b>ProjectO1 has an update</b><span>Refresh to get it, or keep going and get it next time you open the site.</span></p><div><button type="button" class="later">Not now</button><button type="button" class="go">Refresh</button></div>';
-        box.querySelector('.go').addEventListener('click', function () { box.remove(); reopenChats(); hardRefresh(version); });
-        box.querySelector('.later').addEventListener('click', function () {
+        box.setAttribute('aria-live', 'polite');
+        box.innerHTML = '<div class="top"><b>ThomasAI has an update</b><small></small></div><p>Refresh to get it now, or keep going and you\'ll have it next time you open the site.</p><div class="row"><button type="button" class="later">Not now</button><button type="button" class="go">Refresh</button></div>';
+        box.querySelector('small').textContent = String(version || '').slice(0, 7);
+        var later = function () {
           try { sessionStorage.setItem('po1-update-skip', version); } catch (e) { /* asked again later */ }
+          removeEventListener('keydown', onKey);
           box.remove();
+        };
+        var onKey = function (e) { if (e.key === 'Escape' && box.isConnected) later(); };
+        addEventListener('keydown', onKey);
+        box.querySelector('.go').addEventListener('click', function () {
+          var go = box.querySelector('.go');
+          go.disabled = true;
+          go.textContent = 'Refreshing…';
+          removeEventListener('keydown', onKey);
+          setTimeout(function () { box.remove(); reopenChats(); hardRefresh(version); }, 120);
         });
+        box.querySelector('.later').addEventListener('click', later);
         document.head.appendChild(css);
         (document.body || document.documentElement).appendChild(box);
       }
@@ -384,19 +438,16 @@
   </svg>
 
   <main class="launcher">
-    <svg class="mark" viewBox="-10 -10 220 220" aria-hidden="true">
+    <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+      <!-- Project O3 mark (5 Dec 2026): a disc cut into three bands. Replaced the star. -->
       <defs>
-        <mask id="mark-gap" maskUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="220">
-          <rect x="-10" y="-10" width="220" height="220" fill="#fff"/>
-          <path class="mark__gap" d="M84.2 70.6L85.7 69.6L87.7 68.3L89.7 66.7L91.6 64.5L93.4 62.0L95.2 59.4L97.1 56.6L99.1 53.8L101.0 51.0L102.9 48.2L104.7 45.6L106.4 43.1L108.1 40.6L109.9 38.0L111.7 35.3L113.5 32.6L115.4 29.9L117.2 27.2L118.9 24.7L120.6 22.3L122.1 20.0L123.4 18.1L124.5 16.4L125.4 15.0L126.8 11.8L126.8 8.3L125.5 5.1L123.0 2.6L119.8 1.2L116.3 1.2L113.1 2.5L110.6 5.0L109.6 6.3L108.5 8.0L107.2 10.0L105.7 12.2L104.0 14.6L102.3 17.1L100.5 19.8L98.7 22.5L96.8 25.2L95.0 27.9L93.3 30.5L91.6 32.9L89.9 35.4L88.1 38.0L86.2 40.8L84.3 43.6L82.3 46.4L80.4 49.1L78.6 51.8L76.8 54.3L75.5 56.9L74.7 59.4L74.2 61.6L73.8 63.4L72.9 65.7L72.8 68.1L73.7 70.4L75.4 72.2L77.7 73.1L80.1 73.2L82.4 72.3ZM104.8 8.8L104.7 11.8L104.7 15.5L104.7 19.9L104.6 24.8L104.6 30.1L104.6 35.7L104.5 41.5L104.5 47.5L104.5 53.4L104.6 59.2L104.6 64.9L104.6 70.2L104.7 75.3L104.8 80.3L104.9 85.4L105.0 90.4L105.2 95.3L105.3 100.3L105.4 105.2L105.5 110.2L105.7 115.1L105.7 120.1L105.8 125.1L105.9 130.1L105.9 135.3L105.9 140.9L105.8 146.7L105.8 152.7L105.8 158.7L106.3 164.7L107.0 170.4L108.1 175.8L109.3 180.8L110.4 185.3L111.5 189.1L112.4 192.1L112.9 194.7L114.4 196.8L116.6 198.2L119.2 198.7L121.7 198.2L123.9 196.7L125.3 194.5L125.8 191.9L126.6 188.9L127.6 185.2L128.8 180.8L130.0 175.9L131.1 170.5L131.9 164.8L132.4 158.9L132.5 152.9L132.6 146.9L132.6 141.0L132.6 135.3L132.6 129.9L132.6 124.8L132.5 119.7L132.4 114.6L132.3 109.6L132.2 104.6L132.0 99.6L131.9 94.6L131.8 89.7L131.7 84.7L131.5 79.8L131.5 74.8L131.4 69.8L131.3 64.7L131.3 59.1L131.3 53.4L131.3 47.5L131.3 41.6L131.3 35.8L131.3 30.2L131.3 24.9L131.4 20.1L131.4 15.8L131.5 12.1L131.5 9.2L130.6 4.1L127.7 -0.3L123.4 -3.3L118.3 -4.4L113.2 -3.4L108.8 -0.6L105.9 3.7Z"/>
+        <mask id="mark-o3cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+          <rect width="200" height="200" fill="#fff"/>
+          <rect x="0" y="69" width="200" height="14" fill="#000"/>
+          <rect x="0" y="117" width="200" height="14" fill="#000"/>
         </mask>
       </defs>
-      <g mask="url(#mark-gap)">
-        <path class="mark__star" d="M118.4 2.4Q118.1 44.5 121.1 76.7Q152.7 89.8 190.5 101.7Q152.8 110.8 121.2 121.1Q118.4 154.8 118.7 198.0Q99.3 162.9 79.8 135.1Q48.6 143.0 11.1 156.2Q37.3 125.8 52.7 99.8Q35.8 71.4 11.4 39.7Q50.0 55.0 79.8 62.4Q99.1 37.4 118.4 2.4Z"/>
-      </g>
-      <path class="mark__one" d="M84.2 70.6L85.7 69.6L87.7 68.3L89.7 66.7L91.6 64.5L93.4 62.0L95.2 59.4L97.1 56.6L99.1 53.8L101.0 51.0L102.9 48.2L104.7 45.6L106.4 43.1L108.1 40.6L109.9 38.0L111.7 35.3L113.5 32.6L115.4 29.9L117.2 27.2L118.9 24.7L120.6 22.3L122.1 20.0L123.4 18.1L124.5 16.4L125.4 15.0L126.8 11.8L126.8 8.3L125.5 5.1L123.0 2.6L119.8 1.2L116.3 1.2L113.1 2.5L110.6 5.0L109.6 6.3L108.5 8.0L107.2 10.0L105.7 12.2L104.0 14.6L102.3 17.1L100.5 19.8L98.7 22.5L96.8 25.2L95.0 27.9L93.3 30.5L91.6 32.9L89.9 35.4L88.1 38.0L86.2 40.8L84.3 43.6L82.3 46.4L80.4 49.1L78.6 51.8L76.8 54.3L75.5 56.9L74.7 59.4L74.2 61.6L73.8 63.4L72.9 65.7L72.8 68.1L73.7 70.4L75.4 72.2L77.7 73.1L80.1 73.2L82.4 72.3ZM104.8 8.8L104.7 11.8L104.7 15.5L104.7 19.9L104.6 24.8L104.6 30.1L104.6 35.7L104.5 41.5L104.5 47.5L104.5 53.4L104.6 59.2L104.6 64.9L104.6 70.2L104.7 75.3L104.8 80.3L104.9 85.4L105.0 90.4L105.2 95.3L105.3 100.3L105.4 105.2L105.5 110.2L105.7 115.1L105.7 120.1L105.8 125.1L105.9 130.1L105.9 135.3L105.9 140.9L105.8 146.7L105.8 152.7L105.8 158.7L106.3 164.7L107.0 170.4L108.1 175.8L109.3 180.8L110.4 185.3L111.5 189.1L112.4 192.1L112.9 194.7L114.4 196.8L116.6 198.2L119.2 198.7L121.7 198.2L123.9 196.7L125.3 194.5L125.8 191.9L126.6 188.9L127.6 185.2L128.8 180.8L130.0 175.9L131.1 170.5L131.9 164.8L132.4 158.9L132.5 152.9L132.6 146.9L132.6 141.0L132.6 135.3L132.6 129.9L132.6 124.8L132.5 119.7L132.4 114.6L132.3 109.6L132.2 104.6L132.0 99.6L131.9 94.6L131.8 89.7L131.7 84.7L131.5 79.8L131.5 74.8L131.4 69.8L131.3 64.7L131.3 59.1L131.3 53.4L131.3 47.5L131.3 41.6L131.3 35.8L131.3 30.2L131.3 24.9L131.4 20.1L131.4 15.8L131.5 12.1L131.5 9.2L130.6 4.1L127.7 -0.3L123.4 -3.3L118.3 -4.4L113.2 -3.4L108.8 -0.6L105.9 3.7Z"/>
-      <!-- Project O2: the hand-drawn 2 (only shown in the O2 look, o2.css). -->
-      <path class="mark__two" pathLength="1" d="M150.5 25.5C152 11 166.5 3.5 178 7.5C190.5 12 192 25.5 183 36.5C176 45 163.5 54.5 151.5 64.5C163 62.8 180 62.4 197.5 64" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="mark__star" cx="100" cy="100" r="86" mask="url(#mark-o3cut)"/>
     </svg>
 
     <h1 class="wordmark" aria-label="ProjectO2">
@@ -438,7 +489,7 @@
 
   <div class="app" id="app" hidden>
     <aside class="rail">
-      <button class="home" type="button" id="home" aria-label="Back to the ProjectO1 launcher">
+      <button class="home" type="button" id="home" aria-label="Back to the ThomasAI launcher">
         <img src="assets/logo.svg" alt="" width="28" height="28">
         ThomasAI
       </button>
@@ -493,8 +544,8 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 4.500h15v11h-15zM8 7.500v5l4.500-2.500z"/></svg>
                 <span class="tab__label">Movies + TV</span>
               </button></li>
-                  <!-- Greyed out for now (owner, 2026-12-01). Remove "disabled" + the title to bring it back. -->
-                  <li><button class="tab" type="button" data-page="manga" aria-label="Manga" disabled title="Coming back soon">
+                  <!-- Back on Xenos-Manga (owner, 2026-12-05); was greyed out since 2026-12-01. -->
+                  <li><button class="tab" type="button" data-page="manga" aria-label="Manga">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.500C8.500 4 6 3.500 3 3.500v11c3 0 5.500.5 7 2 1.500-1.500 4-2 7-2v-11c-3 0-5.500.5-7 2zM10 5.500v11"/></svg>
                 <span class="tab__label">Manga</span>
               </button></li>
@@ -513,7 +564,7 @@
         <section class="tabgroup" data-group="people">
           <button class="tabgroup__head" type="button" aria-expanded="true" aria-controls="tabs-people">
             <span class="tabgroup__name">Community</span>
-            <span class="tabgroup__count" aria-hidden="true">4</span>
+            <span class="tabgroup__count" aria-hidden="true">5</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
           </button>
           <ul class="tabs" id="tabs-people">
@@ -535,10 +586,9 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 14.500h5M8 17h4M10 2.500a5 5 0 0 0-3 9c.600.500 1 1.200 1 2v.500h4V13.500c0-.800.400-1.500 1-2a5 5 0 0 0-3-9z"/></svg>
                 <span class="tab__label">Suggestions</span>
               </button></li>
-                  <li><button class="tab" type="button" data-page="rewards" aria-label="Ad rewards (early)" id="rewards-tab" hidden>
+                  <li><button class="tab" type="button" data-page="rewards" aria-label="Ad rewards" id="rewards-tab" hidden>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v3H3zM4 11v6h12v-6M10 8v9M10 8S8.500 3.500 6.500 4.500 8 8 10 8zm0 0s1.500-4.500 3.500-3.500S12 8 10 8z"/></svg>
                 <span class="tab__label">Ad rewards</span>
-                <span class="tab__early" aria-hidden="true">Early</span>
                 <span class="tab__badge" id="rewards-badge" hidden></span>
               </button></li>
               </ul>
@@ -664,50 +714,29 @@
           <iframe id="player-frame" title="Game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads" allow="fullscreen; autoplay; gamepad" referrerpolicy="no-referrer"></iframe>
         </div>
       </section>
-      <section class="page" id="page-ports" aria-labelledby="ports-title" hidden>
-        <div class="ports" id="ports-catalog">
-          <header class="ports__header">
-            <div>
-              <h2 id="ports-title" tabindex="-1">Ports</h2>
-              <p>WebAssembly games, emulators and tools you can run in your browser.</p>
-            </div>
-            <a class="ports__source" href="https://wasm.rip/">Source <strong>wasm.rip ↗</strong></a>
-          </header>
-          <section id="ports-spotlight" class="ports__spotlight" aria-labelledby="ports-spotlight-title" hidden>
-            <h3 id="ports-spotlight-title">Featured</h3>
-            <div id="ports-featured" class="ports__featured"></div>
-          </section>
-          <section class="ports__catalog" aria-labelledby="ports-list-title">
-            <div class="ports__cataloghead">
-              <h3 id="ports-list-title">Browse all ports</h3>
-              <div class="ports__filters">
-                <label class="ports__search">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 14a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Zm4-1.5L17 17"/></svg>
-                  <input type="search" id="ports-search" placeholder="Search title or porter" aria-label="Search ports by title or porter" autocomplete="off">
-                </label>
-                <select id="ports-filter" aria-label="Filter ports by porter"><option value="">All porters</option></select>
-                <select id="ports-sort" aria-label="Sort ports">
-                  <option value="newest">Newest first</option><option value="az">Title A–Z</option>
-                  <option value="featured">Featured first</option>
-                </select>
-              </div>
-            </div>
-            <p id="ports-status" class="ports__status" role="status">Loading catalog…</p>
-            <button id="ports-retry" class="ports__retry" type="button" hidden>Try again</button>
-            <div id="ports-grid" class="ports__grid"></div>
-          </section>
+      <section class="page" id="page-ports" aria-label="Ports" hidden>
+        <div class="library" id="ports-catalog">
+          <div class="library__bar">
+            <input type="search" id="ports-search" placeholder="Search ports" aria-label="Search ports by title or porter" autocomplete="off">
+            <button type="button" class="gamefavs" id="ports-favs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span>Favorites</span></button>
+            <select class="gamesort" id="ports-filter" aria-label="Show ports by porter"><option value="">All porters</option></select>
+            <select class="gamesort" id="ports-sort" aria-label="Sort ports"></select>
+          </div>
+          <div class="wall" id="ports-grid"></div>
+          <p class="library__note" id="ports-status" role="status" hidden></p>
+          <button class="library__retry" type="button" id="ports-retry" hidden>Try again</button>
+          <p class="library__note ports__credit" id="ports-credit" hidden>Ports from <a href="https://wasm.rip/" target="_blank" rel="noreferrer">wasm.rip</a>, made by the porters named on each one.</p>
         </div>
-        <section id="ports-player" class="ports-player" aria-labelledby="ports-playing" hidden>
-          <header class="ports-player__bar">
-            <button type="button" id="ports-back" aria-label="Back to all ports">← <span>Ports</span></button>
+        <div class="player" id="ports-player" hidden>
+          <div class="player__bar">
+            <button type="button" id="ports-back">Back to ports</button>
             <h2 id="ports-playing"></h2>
-            <a id="ports-source-play" rel="noreferrer">Open source page</a>
-            <button type="button" id="ports-full" title="Full screen" aria-label="Full screen">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
-            </button>
-          </header>
-          <div id="ports-viewport" class="ports-player__viewport"></div>
-        </section>
+            <button type="button" class="player__fav" id="ports-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span>Favorite</span></button>
+            <button type="button" id="ports-tab">Open in tab</button>
+            <button type="button" id="ports-full">Full screen</button>
+          </div>
+          <iframe id="ports-frame" title="Port" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads" allow="fullscreen; autoplay; gamepad" referrerpolicy="no-referrer"></iframe>
+        </div>
       </section>
       <section class="page" id="page-work" aria-label="Do My Work" hidden>
         <form class="workgate" id="work-gate" hidden>
@@ -1002,7 +1031,7 @@
         <div class="sugg hiring">
           <header class="sugg__head">
             <h2 class="sugg__title">Hiring</h2>
-            <p class="sugg__lead">Want to help run ProjectO1? Pick a job, answer a few questions, and Thomas reads every application. Staff are paid in bits.</p>
+            <p class="sugg__lead">Want to help run ThomasAI? Pick a job, answer a few questions, and Thomas reads every application. Staff are paid in bits.</p>
           </header>
           <p class="sugg__note" id="hiring-note" role="status"></p>
           <div class="hiring__body" id="hiring-body"></div>
@@ -1098,6 +1127,14 @@
 
           <p class="donate__proof"><span>If you donated, send proof in direct messages at Group Chats to <b>@thomas</b> for your checkmark.</span> <button type="button" class="donate__chats" id="donate-chats">Go to Group Chats</button></p>
 
+          <div class="supportcard">
+            <div class="supportcard__text">
+              <span class="supportcard__label">Can't donate? Support us for free</span>
+              <span class="supportcard__hint">Opens a sponsor page in a new tab. Just visiting helps keep the site running. You don't need to click anything on it.</span>
+            </div>
+            <button class="bbtn" type="button" data-sponsor-link>Open sponsor page</button>
+          </div>
+
           <div class="donate__goal">
             <div class="donate__numbers">
               <span><span class="donate__raised" id="donate-raised">$0</span> raised</span>
@@ -1124,7 +1161,9 @@
           <div class="settings__layout">
             <nav class="settings__nav" aria-label="Settings sections">
               <button type="button" data-goto="set-look" aria-current="true">Appearance</button>
+              <button type="button" data-goto="set-scene">Background</button>
               <button type="button" data-goto="set-layout">Layout</button>
+              <button type="button" data-goto="set-cursor">Cursor</button>
               <button type="button" data-goto="set-quality">Quality</button>
               <button type="button" data-goto="set-updates">Updates</button>
               <button type="button" data-goto="set-token">Token</button>
@@ -1139,6 +1178,13 @@
           <div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div>
           <p class="settings__note" id="theme-note" role="status"></p>
           </section>
+          <section class="settings__card" id="set-scene" aria-labelledby="set-scene-title">
+          <div class="settings__cardhead">
+            <h3 class="settings__section" id="set-scene-title">Colour and background</h3>
+            <p class="settings__cardhint">Pick a colour and what moves behind every page. Saved on this device.</p>
+          </div>
+          <div class="mscene"></div>
+          </section>
           <section class="settings__card" id="set-layout" aria-labelledby="set-layout-title">
           <div class="settings__cardhead">
             <h3 class="settings__section" id="set-layout-title">Layout</h3>
@@ -1146,6 +1192,15 @@
           </div>
           <div class="layouts" id="layouts" role="radiogroup" aria-label="Layout"></div>
           <p class="settings__note" id="layout-note" role="status"></p>
+          </section>
+          <section class="settings__card" id="set-cursor" aria-labelledby="set-cursor-title">
+          <div class="settings__cardhead">
+            <h3 class="settings__section" id="set-cursor-title">Cursor</h3>
+            <p class="settings__cardhint">Cursor themes people use on Linux. Pick one and it changes straight away. Saved on this device.</p>
+          </div>
+          <input type="search" class="cursorset__find" id="cursor-find" placeholder="Search cursors" aria-label="Search cursor themes" autocomplete="off" spellcheck="false">
+          <div class="cursorset" id="cursors" role="radiogroup" aria-label="Cursor theme"></div>
+          <p class="settings__note" id="cursor-note" role="status"></p>
           </section>
           <section class="settings__card" id="set-quality" aria-labelledby="set-quality-title">
           <div class="settings__cardhead">
@@ -1272,12 +1327,13 @@
           <section class="settings__card settings__keys" id="set-keys" aria-labelledby="set-keys-title">
           <div class="settings__cardhead">
             <h3 class="settings__section" id="set-keys-title">Shortcuts</h3>
-            <p class="settings__cardhint">Work in the ThomasAI Exalt look.</p>
+            <p class="settings__cardhint">Work in every look.</p>
           </div>
           <dl class="keys">
             <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search, or jump to any tab</dd></div>
             <div><dt><kbd>/</kbd></dt><dd>The same, when you're not typing in a box</dd></div>
             <div><dt><kbd>Esc</kbd></dt><dd>Close the search</dd></div>
+            <div><dt><kbd>`</kbd></dt><dd>Panic screen: the page turns into a school dashboard until you press <kbd>`</kbd> again (in a text box: <kbd>Alt</kbd> <kbd>`</kbd>)</dd></div>
             <div><dt><kbd>Enter</kbd></dt><dd>On the start screen: open ThomasAI</dd></div>
           </dl>
           </section>
@@ -1359,49 +1415,49 @@
   <div id="shutter" aria-hidden="true" hidden></div>
 
   <script src="config.js?v=9c566dcb42"></script>
-  <script src="preload.js?v=3ee98ea577"></script>
-  <script src="backend.js?v=8c55bc5490"></script>
+  <script src="preload.js?v=6cb91b3541"></script>
+  <script src="backend.js?v=0410656b45"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
-  <script src="app.js?v=1c3b5f4ea1"></script>
+  <script src="app.js?v=968ed4aa76"></script>
   <script src="launcher.js?v=c87577162e"></script>
-  <script src="launch.js?v=6a4fa222fb"></script>
+  <script src="launch.js?v=24e988c67d"></script>
+  <script src="mono.js?v=f68f72beee"></script>
   <script src="o2.js?v=a37846965b"></script>
   <script src="intro.js?v=9e74c9a25f" onerror="document.documentElement.classList.remove('intro')"></script>
   <script src="bots.js?v=844d7fbc5f"></script>
-  <script src="dashboard.js?v=6ba28f259d"></script>
-  <script src="saves.js?v=d775d64110"></script>
-  <script src="games.js?v=8fb7f6e014"></script>
-  <script src="ports.js?v=fe307c2361"></script>
+  <script src="dashboard.js?v=8e9dedf064"></script>
+  <script src="saves.js?v=82c2144143"></script>
+  <script src="games.js?v=612c15bafa"></script>
+  <script src="ports.js?v=06bd93d59b"></script>
   <script src="roblox.js?v=8d105f87a6"></script>
-  <script src="work.js?v=b9ac1ac6db"></script>
+  <script src="work.js?v=96014f8640"></script>
   <script src="web.js?v=75b2387698"></script>
-  <script src="music.js?v=6efc7c9b6b"></script>
-  <script src="movies.js?v=3011af1080"></script>
-  <script src="manga.js?v=7acc677079"></script>
-  <script src="badges.js?v=40929c72c2"></script>
+  <script src="music.js?v=5c95fbd08c"></script>
+  <script src="movies.js?v=68937a03e1"></script>
+  <script src="manga.js?v=d9dae789d2"></script>
+  <script src="badges.js?v=da570e8e70"></script>
   <script src="announcements.js?v=58b0674c67"></script>
   <script src="donations.js?v=332b74e652"></script>
-  <script src="suggestions.js?v=e3273dcffb"></script>
+  <script src="suggestions.js?v=e96f3df668"></script>
   <script src="careers.js?v=2a43f6c2a8"></script>
-  <script src="chats.js?v=3af25b8801"></script>
+  <script src="chats.js?v=b649ff943c"></script>
   <script src="canes.js?v=aef4081f72"></script>
   <script src="token.js?v=eb2c3e4b4c"></script>
-  <script src="bits.js?v=7aa0bfe9cd"></script>
+  <script src="bits.js?v=8e2ed532e3"></script>
   <script src="heat-committee.js?v=c12795fb94"></script>
-  <script src="settings.js?v=b63d4bd773"></script>
-  <script src="theme-editor.js?v=e0a70878cf"></script>
-  <script src="shell.js?v=6496edc3de"></script>
+  <script src="settings.js?v=234818fef4"></script>
+  <script src="theme-editor.js?v=6c404ca5dc"></script>
+  <script src="shell.js?v=2e92d4ce9b"></script>
   <script src="layout.js?v=9c1d277282"></script>
   <script src="resize.js?v=06d2188969"></script>
   <script src="here.js?v=2331f263e8"></script>
   <script src="release.js?v=63728cba23"></script>
-  <!-- 2026-12-05 Project O3 countdown (Mon 7 Dec 9:20 AM Central). The release swaps this for the data-gate copy in the head. -->
-  <script src="countdown.js?v=4a43c6976d"></script>
-  <script src="live.js?v=c1371f6b39"></script>
+  <script src="live.js?v=efba59a567"></script>
   <!-- 2026-11-29 Special update countdown (Mon 30 Nov 11:30 AM Central); remove after -->
   <script src="party.js?v=bb5f7425f4"></script>
   <script src="abuse.js?v=ed7b5179e2"></script>
-  <script src="changelog.js?v=0d887b1dc8"></script>
+  <!-- Music playback release notes, 2026-12-03 -->
+  <script src="changelog.js?v=75a0f58907"></script>
 </body>
 </html>

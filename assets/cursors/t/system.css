@@ -1,0 +1,10 @@
+/* System cursors - your computer. Built by ops/build-cursors.mjs. */
+html { cursor: default; }
+:is(a[href], button:not(:disabled), [role="button"], [role="tab"], [role="radio"], [role="menuitem"], [role="option"], select, summary, label[for], label:has(> input[type="checkbox"]), input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="button"], [type="file"]), .tab, .opt, .tile, .theme, .layout, .cursorpick, .chatlink, [data-page], [data-action], [onclick]):not(:disabled) { cursor: pointer !important; }
+:is(input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="url"], [type="number"], [type="tel"]), textarea, [contenteditable="true"], [contenteditable=""]):not(:disabled) { cursor: text !important; }
+:is(button, input, select, textarea, .opt):disabled, [aria-disabled="true"] { cursor: not-allowed !important; }
+:is(.dock__grip, [draggable="true"], .chatcrop__frame) { cursor: grab !important; }
+:is(.dock__grip, [draggable="true"], .chatcrop__frame):active, html.is-dragging, html.is-dragging * { cursor: grabbing !important; }
+.resize-x, [data-resize="x"] { cursor: ew-resize !important; }
+.resize-y, [data-resize="y"] { cursor: ns-resize !important; }
+[title]:is(abbr, .help) { cursor: help !important; }

@@ -1,24 +1,30 @@
-/* Chromebook Services, "How to set it up". Each step is words on the left and a small
-   drawn picture of that screen on the right; the thing to press is ringed in the accent. */
+/* Chromebook Services, "How to set it up", in ThomasAI Mono (5 Dec 2026). Each step is words on
+   the left and a small drawn picture of that screen on the right; the thing to press is ringed in
+   the site's colour (crimson unless picked). The Windows pictures keep Windows' own look. */
 
-/* A reading page: the dot field stays behind, dimmer, so the words stay easy to read. */
-#field { opacity: .4; }
-.guide { position: relative; z-index: 1; width: min(100% - 32px, 980px); margin: 0 auto; padding: 48px 0 80px; }
-.guide .head { margin-bottom: 26px; }
+.guide { position: relative; z-index: 1; width: min(100% - 32px, 980px); margin: 0 auto; padding: 44px 0 80px; }
+.guide .head { margin-bottom: 22px; }
 
-/* Jump links */
-.guide__parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
-.guide__parts a {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px 0 6px;
-  border: 1px solid var(--line); border-radius: var(--r-s); color: var(--smoke); background: rgb(var(--plate-rgb) / .8);
-  font-size: .86rem; text-decoration: none;
+/* Links that look like buttons (the download, the last "connect my PC"). */
+a.primary {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--bone); border-radius: var(--r);
+  font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease;
 }
-.guide__parts a:hover { border-color: var(--line-2); color: var(--bone); }
-.guide__parts span { min-width: 26px; padding: 2px 8px; border-radius: 3px; color: var(--bone); background: rgb(var(--bone-rgb) / .07); font: 500 .72rem var(--mono); text-align: center; }
+a.primary:hover { border-color: #fff; background: #fff; }
+
+/* Jump links: the site's pills. */
+.guide__parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.guide__parts a {
+  display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 10px; border: 1px solid var(--line-2); border-radius: 999px;
+  color: var(--smoke); background: var(--void); font-size: .8125rem; font-weight: 500; text-decoration: none;
+  transition: border-color .15s ease, color .15s ease;
+}
+.guide__parts a:hover { border-color: var(--line-hover); color: var(--white); }
+.guide__parts span { color: var(--dim); font: 500 .72rem var(--mono); }
 
 .guide__part {
-  margin: 48px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line);
-  color: var(--smoke); font: 500 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; scroll-margin-top: 60px;
+  margin: 44px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  color: var(--dim); font: 500 .72rem var(--mono); letter-spacing: .04em; text-transform: uppercase; scroll-margin-top: 68px;
 }
 
 /* A step */
@@ -28,26 +34,27 @@
 }
 .step__text { display: grid; gap: 12px; align-content: start; }
 .step__n {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-s);
-  color: var(--accent-ink); background: var(--accent); font: 600 .82rem var(--mono);
+  display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line-2); border-radius: var(--r-s);
+  color: var(--bone); background: var(--raised); font: 500 .75rem var(--mono);
 }
-.step h3 { margin: 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -.01em; }
-.step p { margin: 0; color: var(--smoke); }
-.step strong { color: var(--bone); font-weight: 500; }
-.step code { padding: 1px 6px; border-radius: 4px; color: var(--bone); background: rgb(var(--bone-rgb) / .08); font: 500 .86em var(--mono); }
-.step__btn { justify-self: start; min-height: 40px; padding: 0 22px 0 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.tip { padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: rgb(var(--plate-rgb) / .92); font-size: .88rem; }
-.tip--warn { border-color: rgb(240 179 90 / .4); }
-.tip b { color: var(--bone); font-weight: 500; }
+.step h3 { margin: 0; color: var(--white); font-size: 1.25rem; font-weight: 600; letter-spacing: -.03em; }
+.step p { margin: 0; color: var(--smoke); font-size: .9375rem; line-height: 1.6; }
+.step strong { color: var(--white); font-weight: 500; }
+.step em { color: var(--bone); font-style: normal; }
+.step code { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--bone); background: var(--raised-2); font: 500 .84em var(--mono); }
+.step__btn { justify-self: start; }
+.tip { padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r); color: var(--smoke); background: var(--panel); font-size: .875rem; line-height: 1.55; }
+.tip--warn { border-color: rgb(var(--warn-rgb) / .35); }
+.tip b { color: var(--white); font-weight: 500; }
 .keys { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--smoke); font-size: .9rem; }
-.keys li { padding-left: 14px; position: relative; }
-.keys li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; background: var(--accent); }
-.keys span { color: var(--bone); }
+.keys li { position: relative; padding-left: 16px; }
+.keys li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--dim); }
+.keys span { color: var(--white); }
 
 /* ---- The pictures ---- */
-.shot { position: relative; margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-l); background: rgb(var(--plate-rgb) / .7); }
+.shot { position: relative; margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-l); background: rgb(10 10 10 / .8); }
 .shot--two { display: grid; gap: 14px; }
-.is-hit { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; background-color: rgb(var(--accent-rgb) / .14) !important; }
+.is-hit { outline: 2px solid var(--m-red); outline-offset: 2px; border-radius: 4px; background-color: rgb(var(--m-red-rgb) / .16) !important; }
 
 /* a Windows window */
 .win { position: relative; overflow: hidden; border: 1px solid #34353b; border-radius: 6px; background: #1f2024; font-family: "Segoe UI", var(--sans); font-size: .82rem; }
@@ -109,49 +116,48 @@
 .t-ok { color: #16c60c; }
 .t-code { padding: 1px 8px; color: #ff4fd8; font-weight: 600; letter-spacing: .04em; }
 
-/* the device page, small */
-.mock-card { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-l); background: rgb(var(--plate-rgb) / .95); }
-.mock-card b { font-weight: 500; }
+/* the device page, small: drawn the way it looks now */
+.mock-card { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--panel); }
+.mock-card b { color: var(--white); font-weight: 600; letter-spacing: -.02em; }
 .mock-card small { color: var(--ok); font-size: .8rem; }
 .mock-pair { display: flex; gap: 8px; }
 .mock-input {
   display: flex; align-items: center; flex: 1; min-width: 0; height: 40px; padding: 0 12px;
-  border: 1px solid rgb(var(--accent-rgb) / .6); border-radius: var(--r-s); background: var(--void);
+  border: 1px solid rgb(255 255 255 / .55); border-radius: var(--r); background: var(--panel); box-shadow: 0 0 0 3px rgb(255 255 255 / .08);
   font: 500 .92rem var(--mono); letter-spacing: .08em; white-space: nowrap; overflow: hidden;
 }
 .mock-input i { width: 1px; height: 18px; margin-left: 2px; background: var(--bone); animation: caret 1.1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .mock-go {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 18px 0 14px; color: var(--accent-ink); background: var(--accent);
-  clip-path: var(--cut); font-weight: 600; font-size: .88rem; white-space: nowrap;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: var(--r);
+  color: #0a0a0a; background: var(--bone); font-weight: 500; font-size: .875rem; white-space: nowrap;
 }
-.mock-go.is-hit { outline: 0; background-color: var(--accent) !important; box-shadow: none; }
+.mock-go.is-hit { background-color: var(--bone) !important; border-radius: var(--r); }
 
-.mock-lib { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-l); background: rgb(var(--plate-rgb) / .95); }
+.mock-lib { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--panel); }
 .mock-lib__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
-.mock-lib__head b { display: block; font-size: 1.35rem; font-weight: 400; letter-spacing: -.02em; }
-.mock-lib__head small { display: inline-flex; align-items: center; gap: 6px; color: var(--smoke); font-size: .76rem; }
-.mock-lib__head small i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.mock-lib__head b { display: block; color: var(--white); font-size: 1.25rem; font-weight: 600; letter-spacing: -.04em; }
+.mock-lib__head small { display: inline-flex; align-items: center; gap: 6px; color: var(--gray); font: 500 .7rem var(--mono); }
+.mock-lib__head small i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgb(var(--ok-rgb) / .18); }
 .mock-lib__acts { display: flex; gap: 6px; }
-.mock-lib__acts span:not(.mock-go) { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-s); font-size: .86rem; }
-.mock-lib__acts .mock-go { height: 40px; }
-.mock-lib__label { color: var(--smoke); font-size: .76rem; }
+.mock-lib__acts span:not(.mock-go) { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: .84rem; font-weight: 500; }
+.mock-lib__acts .mock-go { height: 36px; }
+.mock-lib__label { color: var(--white); font-size: .8rem; font-weight: 600; }
 .mock-lib__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.mock-lib__grid span { aspect-ratio: 2 / 3; border-radius: 3px; background: rgb(var(--bone-rgb) / .07); }
-.mock-lib__grid span:nth-child(2n) { background: rgb(var(--bone-rgb) / .11); }
-
+.mock-lib__grid span { aspect-ratio: 2 / 3; border: 1px solid var(--line); border-radius: 6px; background: var(--raised-2); }
+.mock-lib__grid span:nth-child(2n) { background: #222; }
 
 /* Next time + fixes */
 .next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
-.next__item { display: grid; gap: 12px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-l); background: rgb(var(--plate-rgb) / .86); }
-.next__item p { margin: 0; color: var(--smoke); font-size: .92rem; }
-.next__item strong { color: var(--bone); font-weight: 500; }
+.next__item { display: grid; gap: 12px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-l); background: rgb(10 10 10 / .8); }
+.next__item p { margin: 0; color: var(--smoke); font-size: .9rem; line-height: 1.55; }
+.next__item strong { color: var(--white); font-weight: 500; }
 #problems + .card { margin-top: 20px; }
+.help em { color: var(--bone); font-style: normal; }
 .guide__end { margin: 40px 0 0; }
-.guide__end .primary { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 24px 0 18px; text-decoration: none; }
 
 @media (max-width: 760px) {
-  .guide { padding-top: 32px; }
+  .guide { padding-top: 28px; }
   .step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 26px 0; }
   .shot { padding: 14px; }
   .next { grid-template-columns: minmax(0, 1fr); }
